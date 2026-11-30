@@ -54,7 +54,7 @@ export default function Page() {
         "headline": "Forty percent in every scent.",
         "paragraphs": [
           "Every Sampéa scent is 40 percent perfume oil. An eau de parfum is typically around 15 percent, and a parfum about 20 to 24 percent.",
-          "It sprays like any perfume. Each bottle holds 30 ml."
+          "Each bottle holds 30 ml."
         ],
         "imageSide": "right"
       } satisfies StoryProps)} />
@@ -63,7 +63,7 @@ export default function Page() {
         "eyebrow": "The base",
         "headline": "A heavy glass base.",
         "paragraphs": [
-          "Thick, clear glass sits under the perfume and catches the light from every side. It is the heaviest part of the bottle."
+          "Thick, clear glass sits under the perfume and catches the light from every side."
         ],
         "image": {
           "alt": "The thick clear glass base of the Sampéa bottle",
@@ -79,7 +79,7 @@ export default function Page() {
         "eyebrow": "By name",
         "headline": "The same bottle, every time.",
         "paragraphs": [
-          "Every scent goes into this one bottle. You tell them apart by name, not by shape or colour."
+          "Every scent goes into this one bottle. You tell them apart by name, not by the bottle."
         ],
         "imageSide": "right"
       } satisfies StoryProps)} />
