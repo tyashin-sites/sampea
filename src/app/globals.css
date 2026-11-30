@@ -7,13 +7,14 @@
    `html:root` still outranks the plain `:root{}` block the platform edge
    injects, because that block fills unset slots with platform defaults. */
 html:root {
+  color-scheme: dark;
   --brand-primary: #F3ECE0;
   --brand-primary-deep: color-mix(in oklab, #F3ECE0 82%, #4A2A3F);
   --brand-primary-contrast: #1C1A1F;
   --brand-accent: #B08D57;
   --brand-accent-soft: color-mix(in oklab, #B08D57 68%, #ffffff);
   --brand-ink: #4A2A3F;
-  --brand-paper: #1C1A1F;
+  --brand-paper: #F3ECE0;
   --brand-bg: #1C1A1F;
   --brand-surface: color-mix(in oklab, #F3ECE0 5%, #1C1A1F);
   --brand-text: #F3ECE0;
@@ -36,31 +37,6 @@ html:root {
 
   --shadow-rest: 0 1px 2px color-mix(in oklab, #4A2A3F 6%, transparent), 0 4px 16px color-mix(in oklab, #4A2A3F 5%, transparent);
   --shadow-hover: 0 2px 6px color-mix(in oklab, #4A2A3F 6%, transparent), 0 12px 32px color-mix(in oklab, #B08D57 16%, transparent), 0 24px 64px color-mix(in oklab, #4A2A3F 10%, transparent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --brand-bg: color-mix(in oklab, #4A2A3F 88%, #000000);
-    --brand-surface: color-mix(in oklab, #4A2A3F 70%, #000000);
-    --brand-ink: color-mix(in oklab, #4A2A3F 60%, #000000);
-    --brand-text: color-mix(in oklab, #1C1A1F 94%, #4A2A3F);
-    --brand-text-muted: color-mix(in oklab, #1C1A1F 66%, #4A2A3F);
-    --brand-border: color-mix(in oklab, #1C1A1F 12%, transparent);
-    --brand-primary: #B08D57;
-    --brand-primary-deep: color-mix(in oklab, #B08D57 80%, #ffffff);
-    --brand-primary-contrast: #4A2A3F;
-  }
-}
-:root[data-theme='dark'] {
-  --brand-bg: color-mix(in oklab, #4A2A3F 88%, #000000);
-  --brand-surface: color-mix(in oklab, #4A2A3F 70%, #000000);
-  --brand-ink: color-mix(in oklab, #4A2A3F 60%, #000000);
-  --brand-text: color-mix(in oklab, #1C1A1F 94%, #4A2A3F);
-  --brand-text-muted: color-mix(in oklab, #1C1A1F 66%, #4A2A3F);
-  --brand-border: color-mix(in oklab, #1C1A1F 12%, transparent);
-  --brand-primary: #B08D57;
-  --brand-primary-deep: color-mix(in oklab, #B08D57 80%, #ffffff);
-  --brand-primary-contrast: #4A2A3F;
 }
 
 @layer base {

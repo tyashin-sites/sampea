@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-11-30T17:31:31.152Z",
+  "savedAt": "2026-11-30T18:44:06.586Z",
   "spec": {
     "brand": {
       "name": "Sampéa",
@@ -573,14 +573,14 @@
     "src/middleware.ts": "8cf5a1c11e1d127c8b4b5ad52f3e7d4f1e43eb2f641d5728346c860f8d09186a",
     "tailwind.config.ts": "602d44f352dc503e122bfee252d1bbd981572c32b433e386c7875138d465ae91",
     "src/config/site.ts": "7ddff6e778134ee522d39ebf0445b9afb1b7f9b5e727ec3285ef15f37f3be7c5",
-    "src/app/globals.css": "8898b95e39dc16d5f22ba400013950d77b1528c113956b0b3df58fcb47bab170",
+    "src/app/globals.css": "00e775bd9f00cf8571300a2cb7656a56d8caf898810be121b6a591b1b041c57c",
     "src/lib/fonts.ts": "95eb29096af9a7323ece1f1203c0b65308de5f17612b4c48c5a0e4e2fea09c77",
-    "src/app/layout.tsx": "720e1a8695b2a7507535dfededa75187870f879b31bd69f462ec066e9d84d286",
+    "src/app/layout.tsx": "d580ec6b2745325bb9daa15d1ee9e3d2febc0d7011ffe581b1acd2ac6c5f95f1",
     "next.config.ts": "e67a4bc0e18777c8c1e72e02e9d61c70da338d52f428a2d0837939e5ece86685",
     "src/lib/site-routes.ts": "cc592e89d6332f6b7e2836cdb76bcf8669a5458b1a2f3b71fc2c6827be95936d",
     "src/app/llms.txt/route.ts": "cb696c3da3fe33ebd5ccc4895aa3e92afece0da76ea154b9cc95fd5d7e5e3a4e",
     "src/app/icon.svg": "142df7d005134eed53c52749e01cb51db9b5cb9e646100fd9a4003f3eaee9c41",
-    "docs/DESIGN-SPEC.md": "83de81a3ba31d0899382fbb3cd8d54ecf5133913993e06d44ba8ec59ff492c32",
+    "docs/DESIGN-SPEC.md": "ae5fad5b77b64cf81e964026bfe1df8ce59698cdfb6576bcff1754ce4cbaa027",
     "docs/ASSET-DEBT.md": "6686af86ed0290970cb1eb50ae3e619b3443014c0ffafca554477ca841207ef3",
     "src/app/shop/[category]/page.tsx": "29607c35c84d36c803d7af6bae3bf8cf8d54d8c865f5f525f4ab51bc58997a44",
     "src/app/products/[slug]/page.tsx": "835971de0fee990e91e1a4604ae9e7bfedd6a2e73d363f0983acda134ecc293c",

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: "#1C1A1F" },
-    { media: '(prefers-color-scheme: dark)', color: "#4A2A3F" },
+    { media: '(prefers-color-scheme: dark)', color: "#1C1A1F" },
   ],
 };
 
@@ -37,8 +37,6 @@ export const viewport: Viewport = {
 // bundle arrives, so there is no white flash on dark schemes.
 const FIRST_FRAME_CSS = `
 html, body { background-color: #1C1A1F; }
-@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]), html:root:not([data-theme="light"]) body { background-color: color-mix(in oklab, #4A2A3F 88%, #000000); } }
-html:root[data-theme="dark"], html:root[data-theme="dark"] body { background-color: color-mix(in oklab, #4A2A3F 88%, #000000); }
 `;
 
 const FOOTER = {
@@ -83,7 +81,7 @@ const FOOTER = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-style="luxury" className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}>
+    <html lang="en" data-style="luxury" data-theme="light" className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: FIRST_FRAME_CSS }} />
         {/* Brand kit first: the customer's Tyashin colours over this palette. */}
