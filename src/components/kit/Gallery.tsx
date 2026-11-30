@@ -19,7 +19,11 @@ export function Gallery({ eyebrow, headline, items }: GalleryProps) {
           data-fx="stagger"
         >
           {items.map((img, i) => (
-            <Placeholder key={i} image={img} />
+            <Placeholder
+              key={i}
+              image={img}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            />
           ))}
         </div>
       </div>

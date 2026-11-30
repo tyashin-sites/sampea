@@ -9,8 +9,8 @@ export const siteConfig: SiteConfig = {
   "name": "Sampéa",
   "shortName": "Sampéa",
   "tagline": "",
-  "description": "Sampéa is a perfume house that has not launched yet. Every bottle is 30 ml and every scent is 40% perfume oil. Launching in Canada and the US.",
-  "domain": "sampea.sites.tyashin.com",
+  "description": "Perfume oil at 40 percent concentration, in one 30 ml clear glass bottle for every scent, opening first to a private list in Canada and the US.",
+  "domain": "www.houseofsampea.com",
   "locale": "en_US",
   "language": "en",
   "contact": {
@@ -30,24 +30,16 @@ export const siteConfig: SiteConfig = {
   },
   "nav": [
     {
-      "label": "Shop",
+      "label": "Request access",
       "href": "/shop"
     },
     {
-      "label": "The Bottle",
+      "label": "The bottle",
       "href": "/the-bottle"
     },
     {
       "label": "About",
       "href": "/about"
-    },
-    {
-      "label": "FAQ",
-      "href": "/faq"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact"
     }
   ],
   "legalNav": [

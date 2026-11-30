@@ -5,7 +5,7 @@ import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Write to Sampéa at contact@houseofsampea.com. We're a perfume house that hasn't launched yet, launching in Canada and the US.",
+  description: "Write to Sampéa at contact@houseofsampea.com with questions about the bottle, the perfume oil or the private list for Canada and the US.",
   path: "/contact",
 });
 
@@ -17,22 +17,17 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Store"), websiteLd(), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <Contact {...({
-        "eyebrow": "Contact",
-        "headline": "Write to Sampéa",
-        "body": "Our address is contact@houseofsampea.com. To hear when we launch, join the list on the product page.",
+        "headline": "Write to us.",
+        "body": "Questions about the bottle, the perfume oil or the list: email is the way to reach us.",
         "headingLevel": "h1"
       } satisfies ContactProps)} />
       <CtaBand {...({
-        "eyebrow": "Not yet launched",
-        "headline": "Hear when we launch",
-        "body": "The launch list is on the product page, where the price will be.",
+        "eyebrow": "The list",
+        "headline": "Hear first.",
+        "body": "Leave your name and we'll write to you.",
         "primaryCta": {
-          "label": "Join the launch list",
+          "label": "Request access",
           "href": "/shop"
-        },
-        "secondaryCta": {
-          "label": "Read the FAQ",
-          "href": "/faq"
         }
       } satisfies CtaBandProps)} />
     </>

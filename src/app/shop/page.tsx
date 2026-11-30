@@ -5,12 +5,12 @@ import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 import { CategoryNav, ProductGrid } from '@/components/store';
 
 export const metadata = pageMetadata({
-  title: "Shop",
-  description: "Sampéa's first bottle: 30 ml, 40% perfume oil. Prices aren't public yet, so the product page has a launch list where the price will be.",
+  title: "Request access",
+  description: "Request access to Sampéa perfume oil. Join the private list in Canada and the US and hear first. Price on release. Names on release.",
   path: "/shop",
 });
 
-const CRUMBS = [{"name":"Home","path":"/"},{"name":"Shop","path":"/shop"}];
+const CRUMBS = [{"name":"Home","path":"/"},{"name":"Request access","path":"/shop"}];
 
 export default function Page() {
   return (
@@ -19,29 +19,25 @@ export default function Page() {
       <Breadcrumbs items={CRUMBS} />
       <section className="section pb-0">
         <div className="container-x max-w-3xl">
-          <h1 className="tt-display reveal">Shop</h1>
+          <h1 className="tt-display reveal">Request access</h1>
         </div>
       </section>
       <Story {...({
         "variant": "stacked",
-        "eyebrow": "Not yet launched",
-        "headline": "One bottle so far",
+        "eyebrow": "The list",
+        "headline": "The list hears first.",
         "paragraphs": [
-          "Sampéa hasn't launched, so there's no price yet. Open the product page and join the launch list in its place."
+          "Leave your name below and we'll write to you first.",
+          "Price on release. Names on release."
         ],
         "imageSide": "right"
       } satisfies StoryProps)} />
       <CategoryNav />
       <ProductGrid />
       <CtaBand {...({
-        "eyebrow": "Before launch",
-        "headline": "Something we haven't answered?",
-        "body": "The FAQ covers what we can say today. For anything else, write to us.",
+        "headline": "Rather write?",
+        "body": "Or write to contact@houseofsampea.com.",
         "primaryCta": {
-          "label": "Read the FAQ",
-          "href": "/faq"
-        },
-        "secondaryCta": {
           "label": "Write to us",
           "href": "mailto:contact@houseofsampea.com"
         }

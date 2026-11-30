@@ -1,11 +1,11 @@
 import { pageMetadata } from '@/lib/seo';
-import { CtaBand, Hero, JsonLd, Story } from '@/components/kit';
-import type { CtaBandProps, HeroProps, StoryProps } from '@/components/kit';
+import { CtaBand, Features, Hero, JsonLd, Story } from '@/components/kit';
+import type { CtaBandProps, FeaturesProps, HeroProps, StoryProps } from '@/components/kit';
 import { organizationLd, websiteLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
-  title: "Sampéa | A perfume house, not yet launched",
-  description: "Sampéa is a perfume house that has not launched yet. Every bottle is 30 ml and every scent is 40% perfume oil. Join the launch list in our shop.",
+  title: "Sampéa | A perfume house",
+  description: "Sampéa perfume oil: 40 percent perfume oil in every scent, 30 ml in clear glass. Opening first to a private list in Canada and the US.",
   path: "/",
 });
 
@@ -14,62 +14,62 @@ export default function Page() {
     <>
       <JsonLd nodes={[organizationLd("Store"), websiteLd()]} />
       <Hero {...({
-        "variant": "immersive",
+        "variant": "split",
         "eyebrow": "Sampéa · Not yet launched",
-        "headline": "Every bottle 30 ml. Every scent 40% perfume oil.",
-        "sub": "Sampéa is a perfume house that hasn't launched yet. Our first bottle is in the shop, with a launch list where the price will be.",
+        "headline": "Forty percent perfume oil.",
+        "sub": "Thirty millilitres in clear glass. Opening first to a private list in Canada and the US.",
         "primaryCta": {
-          "label": "Join the launch list",
+          "label": "Request access",
           "href": "/shop"
         },
         "secondaryCta": {
-          "label": "See the bottle",
+          "label": "The bottle",
           "href": "/the-bottle"
         },
         "image": {
-          "alt": "The Sampéa bottle in clear glass with the gold SAMPÉA wordmark and lotus, and a gold cap, on a cream ground",
-          "brief": "Customer's own photo of the Sampéa bottle, straight on, on a plain cream ground in soft daylight. Show the whole rectangular clear glass, the heavy base, the gold peaked cap and the gold SAMPÉA wordmark with the lotus. No props, no people, no scent colour styling.",
-          "aspect": "portrait",
-          "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/de9c052e5fe49daf61a71522b3b3761958b5d7931cd249c0511198f7304fa76d.jpg",
-          "focus": "right"
-        },
-        "facts": [
-          "30 ml bottle",
-          "40% perfume oil",
-          "Launching in Canada and the US"
-        ]
+          "alt": "The clear rectangular Sampéa bottle on a dark ground",
+          "brief": "Use the supplied hero render exactly as attached: the Sampéa bottle in the right third of the frame on a dark ground, cropped below the cap so no cap shows. Leave the left two thirds quiet for the headline.",
+          "aspect": "wide"
+        }
       } satisfies HeroProps)} />
       <Story {...({
         "variant": "stacked",
-        "eyebrow": "The bottle",
-        "headline": "The gold wordmark, the lotus, and a gold cap",
+        "headline": "40%",
         "paragraphs": [
-          "Each bottle carries the SAMPÉA wordmark in gold, with a lotus. It's rectangular clear glass on a heavy base, with a spray pump and a gold cap."
+          "An eau de parfum is typically around 15 percent perfume oil. A parfum, about 20 to 24 percent. Every Sampéa scent is 40 percent."
         ],
-        "imageSide": "right",
-        "facts": [
-          {
-            "label": "In every bottle",
-            "value": "30 ml"
-          },
-          {
-            "label": "Perfume oil in every scent",
-            "value": "40%"
-          }
-        ]
+        "imageSide": "right"
       } satisfies StoryProps)} />
+      <Story {...({
+        "variant": "split",
+        "eyebrow": "The bottle",
+        "headline": "One bottle for every scent.",
+        "paragraphs": [
+          "Rectangular clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent goes into the same bottle, so you know them by name."
+        ],
+        "image": {
+          "alt": "Front of the Sampéa bottle showing the gold SAMPÉA wordmark and lotus",
+          "brief": "Use the supplied front render exactly as attached, cropped below the cap so no cap shows. The gold SAMPÉA wordmark and lotus should sit clearly in frame.",
+          "aspect": "portrait"
+        },
+        "imageSide": "right"
+      } satisfies StoryProps)} />
+      <Features {...({
+        "variant": "list",
+        "headline": "A heavy glass base.",
+        "intro": "Thick, clear glass under the perfume. It catches the light from every side.",
+        "items": [],
+        "dark": true
+      } satisfies FeaturesProps)} />
       <CtaBand {...({
-        "eyebrow": "Not yet launched",
-        "headline": "Be among the first to hear",
-        "body": "Scent names, prices and the launch date aren't public yet. The launch list sits on the product page, where the price will be.",
+        "eyebrow": "The list",
+        "headline": "Before launch, the list hears first.",
+        "body": "Names, prices and the release date stay private until launch. Leave your name and we'll write to you first.",
         "primaryCta": {
-          "label": "Join the launch list",
+          "label": "Request access",
           "href": "/shop"
         },
-        "secondaryCta": {
-          "label": "Write to us",
-          "href": "mailto:contact@houseofsampea.com"
-        }
+        "note": "Or write to contact@houseofsampea.com."
       } satisfies CtaBandProps)} />
     </>
   );

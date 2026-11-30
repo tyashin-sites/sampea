@@ -28,36 +28,36 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: "#F7F2E8" },
-    { media: '(prefers-color-scheme: dark)', color: "#161C2E" },
+    { media: '(prefers-color-scheme: light)', color: "#1C1A1F" },
+    { media: '(prefers-color-scheme: dark)', color: "#4A2A3F" },
   ],
 };
 
 // First-frame ground: html/body take the page background before the CSS
 // bundle arrives, so there is no white flash on dark schemes.
 const FIRST_FRAME_CSS = `
-html, body { background-color: #F7F2E8; }
-@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]), html:root:not([data-theme="light"]) body { background-color: color-mix(in oklab, #161C2E 88%, #000000); } }
-html:root[data-theme="dark"], html:root[data-theme="dark"] body { background-color: color-mix(in oklab, #161C2E 88%, #000000); }
+html, body { background-color: #1C1A1F; }
+@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]), html:root:not([data-theme="light"]) body { background-color: color-mix(in oklab, #4A2A3F 88%, #000000); } }
+html:root[data-theme="dark"], html:root[data-theme="dark"] body { background-color: color-mix(in oklab, #4A2A3F 88%, #000000); }
 `;
 
 const FOOTER = {
-  "blurb": "Sampéa is a perfume house, not yet launched. Launching in Canada and the US.",
+  "blurb": "Forty percent perfume oil. Thirty millilitres in clear glass. Bottle images are 3D renders of the Sampéa bottle.",
   "columns": [
     {
-      "heading": "Shop",
+      "heading": "Sampéa",
       "links": [
         {
-          "label": "Shop",
-          "href": "/shop"
-        },
-        {
-          "label": "The Bottle",
+          "label": "The bottle",
           "href": "/the-bottle"
         },
         {
-          "label": "Cart",
-          "href": "/cart"
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Request access",
+          "href": "/shop"
         },
         {
           "label": "Blog",
@@ -66,12 +66,8 @@ const FOOTER = {
       ]
     },
     {
-      "heading": "House",
+      "heading": "Help",
       "links": [
-        {
-          "label": "About",
-          "href": "/about"
-        },
         {
           "label": "FAQ",
           "href": "/faq"

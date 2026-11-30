@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { optimizedSrc } from '@/lib/img';
 import Link from 'next/link';
 import { Minus, Plus } from 'lucide-react';
 import {
@@ -64,7 +65,7 @@ export function CartView({ client, locale }: { client: StoreClient; locale: stri
             {line.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={line.imageUrl}
+                src={optimizedSrc(line.imageUrl, 240)}
                 alt=""
                 className="bg-surface h-24 w-20 shrink-0 rounded-md object-cover"
               />

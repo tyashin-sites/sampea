@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { optimizedSrc, srcSetFor } from '@/lib/img';
 
 export interface ImageBrief {
   /** Alt text for the eventual real image. */
@@ -47,20 +48,25 @@ export function Placeholder({
   image,
   className,
   priority = false,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
 }: {
   image: ImageBrief;
   className?: string;
+  /** How wide the slot renders, so the browser picks the right srcSet file. */
+  sizes?: string;
   /** Above-the-fold media (the hero): load eagerly, it is the LCP element. */
   priority?: boolean;
 }) {
   if (image.src) {
     return (
       <div className={cn('relative overflow-hidden', ASPECT[image.aspect], className)}>
-        {/* A plain img on purpose: library URLs are already optimised by the
-            platform's image service, and next/image would need a loader. */}
+        {/* A plain img on purpose: the platform's media endpoint resizes and
+            re-encodes from ?w= (lib/img.ts); next/image would need a loader. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={image.src}
+          src={optimizedSrc(image.src, 1440)}
+          srcSet={srcSetFor(image.src)}
+          sizes={sizes}
           alt={image.alt}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}

@@ -1,4 +1,5 @@
 import { sortedImages, type StoreProduct } from '@/lib/commerce';
+import { optimizedSrc, srcSetFor } from '@/lib/img';
 
 /** Product photos: the first large (it is the LCP image, so eager), the rest below it. */
 export function ProductGallery({ product }: { product: StoreProduct }) {
@@ -12,7 +13,9 @@ export function ProductGallery({ product }: { product: StoreProduct }) {
       <div className="bg-surface relative aspect-[4/5] overflow-hidden rounded-md">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={first.url}
+          src={optimizedSrc(first.url, 1080)}
+          srcSet={srcSetFor(first.url)}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           alt={first.alt || product.name}
           fetchPriority="high"
           decoding="async"
@@ -28,7 +31,7 @@ export function ProductGallery({ product }: { product: StoreProduct }) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={im.url}
+                src={optimizedSrc(im.url, 240)}
                 alt={im.alt || product.name}
                 loading="lazy"
                 decoding="async"

@@ -4,12 +4,12 @@ import type { CtaBandProps, StoryProps } from '@/components/kit';
 import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
-  title: "The Bottle",
-  description: "The gold SAMPÉA wordmark and lotus, rectangular clear glass on a heavy base, a spray pump and a gold cap. 30 ml in every bottle.",
+  title: "The bottle",
+  description: "A 30 ml rectangular bottle in clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent is 40 percent perfume oil.",
   path: "/the-bottle",
 });
 
-const CRUMBS = [{"name":"Home","path":"/"},{"name":"The Bottle","path":"/the-bottle"}];
+const CRUMBS = [{"name":"Home","path":"/"},{"name":"The bottle","path":"/the-bottle"}];
 
 export default function Page() {
   return (
@@ -23,43 +23,15 @@ export default function Page() {
       </section>
       <Story {...({
         "variant": "split",
-        "eyebrow": "The glass",
-        "headline": "Rectangular, clear, on a heavy base",
-        "paragraphs": [
-          "The bottle is a rectangle of clear glass that stands on a heavy base. You'll feel the weight when you lift it."
-        ],
-        "image": {
-          "alt": "The heavy glass base of the Sampéa bottle, shot low and close",
-          "brief": "Customer's own photo of the bottle's base, shot low and close on a cream ground, showing the thickness of the clear glass. Soft side light, no props, no people.",
-          "aspect": "portrait",
-          "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/1ac7a91b91bb235d7d1a4901c14d7884d7f55285cf57327e229b051eec2e6d37.jpg",
-          "focus": "bottom"
-        },
-        "imageSide": "right",
-        "facts": [
-          {
-            "label": "Glass",
-            "value": "Clear, rectangular"
-          },
-          {
-            "label": "Base",
-            "value": "Heavy"
-          }
-        ]
-      } satisfies StoryProps)} />
-      <Story {...({
-        "variant": "split",
         "eyebrow": "The mark",
-        "headline": "SAMPÉA in gold, with a lotus",
+        "headline": "SAMPÉA and a lotus, in gold.",
         "paragraphs": [
-          "The glass carries the SAMPÉA wordmark in gold, with a lotus.",
-          "Inside, every bottle holds 30 ml, and every scent is 40% perfume oil."
+          "The bottle carries the SAMPÉA wordmark and a lotus in gold, with a gold cap. The glass is clear and rectangular, so the perfume shows through it."
         ],
         "image": {
-          "alt": "The gold SAMPÉA wordmark and lotus on the clear glass bottle, with the gold cap",
-          "brief": "Customer's own detail photo of the gold SAMPÉA wordmark and lotus on the clear glass, sharp focus on the gold, cream ground behind. No props.",
-          "aspect": "landscape",
-          "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/7f2be30fa1e6a6e40ead38014f10b72df35ba0c5e8ffe57c951d3028c7276873.jpg"
+          "alt": "The gold SAMPÉA wordmark and lotus on clear glass",
+          "brief": "Use the supplied front render exactly as attached, cropped below the cap so no cap shows. Frame the gold wordmark and lotus as the subject.",
+          "aspect": "portrait"
         },
         "imageSide": "right",
         "facts": [
@@ -70,20 +42,61 @@ export default function Page() {
           {
             "label": "Perfume oil",
             "value": "40%"
+          },
+          {
+            "label": "Glass",
+            "value": "Clear, rectangular"
+          },
+          {
+            "label": "Use",
+            "value": "Spray"
           }
         ]
       } satisfies StoryProps)} />
+      <Story {...({
+        "variant": "stacked",
+        "eyebrow": "Concentration",
+        "headline": "Forty percent in every scent.",
+        "paragraphs": [
+          "Every Sampéa scent is 40 percent perfume oil. An eau de parfum is typically around 15 percent, and a parfum about 20 to 24 percent.",
+          "It sprays like any perfume. Each bottle holds 30 ml."
+        ],
+        "imageSide": "right"
+      } satisfies StoryProps)} />
+      <Story {...({
+        "variant": "split",
+        "eyebrow": "The base",
+        "headline": "A heavy glass base.",
+        "paragraphs": [
+          "Thick, clear glass sits under the perfume and catches the light from every side. It is the heaviest part of the bottle."
+        ],
+        "image": {
+          "alt": "The thick clear glass base of the Sampéa bottle",
+          "brief": "Use the supplied base render exactly as attached: the lower part of the bottle and its thick glass base, cropped well below the cap so no cap shows.",
+          "aspect": "landscape"
+        },
+        "imageSide": "left"
+      } satisfies StoryProps)} />
+      <Story {...({
+        "variant": "stacked",
+        "eyebrow": "By name",
+        "headline": "The same bottle, every time.",
+        "paragraphs": [
+          "Every scent goes into this one bottle. You tell them apart by name, not by shape or colour."
+        ],
+        "imageSide": "right"
+      } satisfies StoryProps)} />
       <CtaBand {...({
-        "eyebrow": "In the shop",
-        "headline": "The bottle is waiting in the shop",
-        "body": "Join the launch list on its product page. That's where the price will go when we open.",
+        "eyebrow": "The list",
+        "headline": "Hear first.",
+        "body": "Leave your name and we'll write to you before anyone else.",
         "primaryCta": {
-          "label": "Join the launch list",
+          "label": "Request access",
           "href": "/shop"
         },
         "secondaryCta": {
-          "label": "Read the FAQ",
-          "href": "/faq"
+          "label": "Write to us",
+          "href": "mailto:contact@houseofsampea.com"
         }
       } satisfies CtaBandProps)} />
     </>

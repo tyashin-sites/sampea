@@ -4,8 +4,8 @@ import type { ProseProps } from '@/components/kit';
 import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
-  title: "Privacy Policy",
-  description: "How Sampéa handles the personal details you share on this site, including your email address when you join the launch list or write to us.",
+  title: "Privacy",
+  description: "How Sampéa handles the details you share when you join the private list or write to us, and how to ask for them to be changed or removed.",
   path: "/privacy",
 });
 
@@ -17,38 +17,37 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Store"), websiteLd(), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <Prose {...({
-        "eyebrow": "Legal",
         "headline": "Privacy policy",
-        "intro": "This policy explains how Sampéa uses the personal details you give us through this website.",
+        "intro": "This policy explains how Sampéa handles the personal details you share through this website.",
         "blocks": [
           {
             "heading": "What we collect",
             "paragraphs": [
-              "We collect only what you choose to give us: your email address when you join the launch list, what you include when you write to contact@houseofsampea.com, and the details needed to complete an order once we start selling."
+              "We collect the details you give us: your name and email address when you join the list, and whatever you include when you write to contact@houseofsampea.com. If you buy from us, the details needed to complete and deliver your order are collected at checkout."
             ]
           },
           {
             "heading": "How we use it",
             "paragraphs": [
-              "We use your email address to tell you about Sampéa's launch and to reply when you write to us. We use order details to process, deliver and support your order. We don't sell your personal details."
+              "We use your details to write to you about Sampéa, to answer your messages and to handle any order you place. We don't sell your personal details."
             ]
           },
           {
-            "heading": "Who else handles it",
+            "heading": "Cookies",
             "paragraphs": [
-              "This website and shop run on the Tyashin platform, which stores this information on our behalf. Payment details at checkout are handled by the payment provider, not kept by us."
+              "The site uses the cookies it needs to work, for example to keep your cart and checkout running."
             ]
           },
           {
             "heading": "Your choices",
             "paragraphs": [
-              "You can ask to see, correct or delete the details we hold about you, or leave the launch list, by writing to contact@houseofsampea.com."
+              "You can ask to see, correct or remove the details we hold about you, or leave the list at any time, by writing to contact@houseofsampea.com."
             ]
           },
           {
-            "heading": "Changes to this policy",
+            "heading": "Changes",
             "paragraphs": [
-              "If we change this policy, the updated version will appear on this page."
+              "If this policy changes, the updated version will be published on this page."
             ]
           }
         ],

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { optimizedSrc, srcSetFor } from '@/lib/img';
 import { siteConfig } from '@/config/site';
 import { formatPrice, primaryImage, type StoreInfo, type StoreProduct } from '@/lib/commerce';
 
@@ -20,7 +21,9 @@ export function ProductCard({
           {img ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={img.url}
+              src={optimizedSrc(img.url, 1080)}
+              srcSet={srcSetFor(img.url)}
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
               alt={img.alt || product.name}
               loading="lazy"
               decoding="async"

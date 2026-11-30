@@ -8,32 +8,32 @@ const PAGES: { label: string; path: string; description: string }[] = [
   {
     "label": "Home",
     "path": "/",
-    "description": "Sampéa is a perfume house that has not launched yet. Every bottle is 30 ml and every scent is 40% perfume oil. Join the launch list in our shop."
+    "description": "Sampéa perfume oil: 40 percent perfume oil in every scent, 30 ml in clear glass. Opening first to a private list in Canada and the US."
   },
   {
-    "label": "Shop",
+    "label": "Request access",
     "path": "/shop",
-    "description": "Sampéa's first bottle: 30 ml, 40% perfume oil. Prices aren't public yet, so the product page has a launch list where the price will be."
+    "description": "Request access to Sampéa perfume oil. Join the private list in Canada and the US and hear first. Price on release. Names on release."
   },
   {
-    "label": "The Bottle",
+    "label": "The bottle",
     "path": "/the-bottle",
-    "description": "The gold SAMPÉA wordmark and lotus, rectangular clear glass on a heavy base, a spray pump and a gold cap. 30 ml in every bottle."
+    "description": "A 30 ml rectangular bottle in clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent is 40 percent perfume oil."
   },
   {
     "label": "About",
     "path": "/about",
-    "description": "Sampéa is a perfume house launching in Canada and the US. Every bottle is 30 ml and every scent is 40% perfume oil. Not yet launched."
+    "description": "Why Sampéa keeps it simple: a high concentration of perfume oil, one bottle for every scent, and a private list in Canada and the US first."
   },
   {
     "label": "FAQ",
     "path": "/faq",
-    "description": "Answers about Sampéa before launch: bottle size, perfume oil, where we're launching, and why there are no prices or scent names on the site yet."
+    "description": "What 40 percent perfume oil means, where Sampéa will be available in Canada and the US, when it opens, and how to reach us by email."
   },
   {
     "label": "Contact",
     "path": "/contact",
-    "description": "Write to Sampéa at contact@houseofsampea.com. We're a perfume house that hasn't launched yet, launching in Canada and the US."
+    "description": "Write to Sampéa at contact@houseofsampea.com with questions about the bottle, the perfume oil or the private list for Canada and the US."
   }
 ];
 

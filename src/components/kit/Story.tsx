@@ -48,7 +48,10 @@ export function Story({
           {copy}
           {image ? (
             <div className="mt-12" data-fx="rise">
-              <Placeholder image={{ ...image, aspect: 'wide' }} />
+              <Placeholder
+                image={{ ...image, aspect: 'wide' }}
+                sizes="(min-width: 1216px) 1216px, 100vw"
+              />
             </div>
           ) : null}
         </div>
@@ -62,7 +65,7 @@ export function Story({
           className={`lg:col-span-5 ${imageSide === 'left' ? 'lg:order-1' : 'lg:order-2'}`}
           data-fx="rise"
         >
-          <Placeholder image={image} />
+          <Placeholder image={image} sizes="(min-width: 1024px) 40vw, 100vw" />
         </div>
         <div className={`lg:col-span-7 ${imageSide === 'left' ? 'lg:order-2' : 'lg:order-1'}`}>
           {copy}

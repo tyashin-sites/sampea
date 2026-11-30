@@ -5,7 +5,7 @@ import { organizationLd, websiteLd, breadcrumbLd, faqLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
   title: "FAQ",
-  description: "Answers about Sampéa before launch: bottle size, perfume oil, where we're launching, and why there are no prices or scent names on the site yet.",
+  description: "What 40 percent perfume oil means, where Sampéa will be available in Canada and the US, when it opens, and how to reach us by email.",
   path: "/faq",
 });
 
@@ -14,7 +14,7 @@ const CRUMBS = [{"name":"Home","path":"/"},{"name":"FAQ","path":"/faq"}];
 export default function Page() {
   return (
     <>
-      <JsonLd nodes={[organizationLd("Store"), websiteLd(), faqLd([{"q":"Has Sampéa launched?","a":"Not yet. Sampéa is a perfume house that hasn't launched, and no launch date has been announced."},{"q":"Where will Sampéa launch?","a":"In Canada and the US."},{"q":"How big is a bottle?","a":"Every bottle is 30 ml."},{"q":"How much perfume oil is in each scent?","a":"Every scent is 40% perfume oil."},{"q":"What are the scents, and what will they cost?","a":"Scent names, notes and prices aren't public yet. Join the launch list on the product page to hear when they are."},{"q":"How do I join the launch list?","a":"Open the bottle's product page in the shop. The launch list sits where the price will be."},{"q":"What does the bottle look like?","a":"Rectangular clear glass with a heavy base, a spray pump, a polished gold peaked cap and the gold SAMPÉA wordmark with a lotus."},{"q":"How can I reach you?","a":"Write to contact@houseofsampea.com."}]), breadcrumbLd(CRUMBS)]} />
+      <JsonLd nodes={[organizationLd("Store"), websiteLd(), faqLd([{"q":"What is 40% perfume oil?","a":"It means 40 percent of what is in the bottle is perfume oil. An eau de parfum is typically around 15 percent perfume oil, and a parfum about 20 to 24 percent. Every Sampéa scent is 40 percent."},{"q":"Where will Sampéa be available?","a":"In Canada and the US."},{"q":"When does it launch?","a":"The release date is not public yet, and names and prices stay private until then. Join the list on the Request access page and we'll write to you first."},{"q":"How do I get in touch?","a":"Write to contact@houseofsampea.com."}]), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <section className="section pb-0">
         <div className="container-x max-w-3xl">
@@ -22,49 +22,31 @@ export default function Page() {
         </div>
       </section>
       <Faq {...({
-        "eyebrow": "Before launch",
-        "headline": "What we can tell you today",
         "items": [
           {
-            "q": "Has Sampéa launched?",
-            "a": "Not yet. Sampéa is a perfume house that hasn't launched, and no launch date has been announced."
+            "q": "What is 40% perfume oil?",
+            "a": "It means 40 percent of what is in the bottle is perfume oil. An eau de parfum is typically around 15 percent perfume oil, and a parfum about 20 to 24 percent. Every Sampéa scent is 40 percent."
           },
           {
-            "q": "Where will Sampéa launch?",
+            "q": "Where will Sampéa be available?",
             "a": "In Canada and the US."
           },
           {
-            "q": "How big is a bottle?",
-            "a": "Every bottle is 30 ml."
+            "q": "When does it launch?",
+            "a": "The release date is not public yet, and names and prices stay private until then. Join the list on the Request access page and we'll write to you first."
           },
           {
-            "q": "How much perfume oil is in each scent?",
-            "a": "Every scent is 40% perfume oil."
-          },
-          {
-            "q": "What are the scents, and what will they cost?",
-            "a": "Scent names, notes and prices aren't public yet. Join the launch list on the product page to hear when they are."
-          },
-          {
-            "q": "How do I join the launch list?",
-            "a": "Open the bottle's product page in the shop. The launch list sits where the price will be."
-          },
-          {
-            "q": "What does the bottle look like?",
-            "a": "Rectangular clear glass with a heavy base, a spray pump, a polished gold peaked cap and the gold SAMPÉA wordmark with a lotus."
-          },
-          {
-            "q": "How can I reach you?",
+            "q": "How do I get in touch?",
             "a": "Write to contact@houseofsampea.com."
           }
         ]
       } satisfies FaqProps)} />
       <CtaBand {...({
-        "eyebrow": "Not yet launched",
-        "headline": "Join the launch list",
-        "body": "It's on the product page in our shop.",
+        "eyebrow": "The list",
+        "headline": "Hear first.",
+        "body": "Leave your name and we'll write to you.",
         "primaryCta": {
-          "label": "Go to the shop",
+          "label": "Request access",
           "href": "/shop"
         },
         "secondaryCta": {

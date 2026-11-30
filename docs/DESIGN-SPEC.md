@@ -1,71 +1,87 @@
 # Design spec — Sampéa
 
-**Thesis:** A sealed letter on cream paper: wide margins, ink-blue type and a single thread of gold, saying very little and meaning all of it.
+**Thesis:** A quiet room after dark: ink and plum grounds, cream type set light and large, and a single gold hairline where the eye should rest.
 
-**Voice:** Quiet, exact and unhurried. Short sentences and plain words. Sampéa says only what it knows: the bottle, 30 ml, 40% perfume oil, not yet launched. It never fills a gap with a claim.
+**Voice:** Quiet and exact. Few words, plain facts, no selling. Speaks to one person as if the room is already dim.
 
 ## Tokens
 | Token | Value |
 |---|---|
-| Primary | #1F2A44 (text on it: #F7F2E8) |
-| Accent | #B08D4A |
-| Background / foreground | #F7F2E8 / #2B2E38 |
-| Ink (dark ground) | #161C2E |
-| Headings | Cormorant Garamond |
+| Primary | #F3ECE0 (text on it: #1C1A1F) |
+| Accent | #B08D57 |
+| Background / foreground | #1C1A1F / #F3ECE0 |
+| Ink (dark ground) | #4A2A3F |
+| Headings | Fraunces |
 | Body | Manrope |
 | Radius | sharp |
 | Motion | subtle |
 
 ## Archetype
-ecommerce · Perfume house
+ecommerce · Perfume
 
 ## Pages
 ### Home — `/`
-Sampéa is a perfume house that has not launched yet. Every bottle is 30 ml and every scent is 40% perfume oil. Join the launch list in our shop.
+Sampéa perfume oil: 40 percent perfume oil in every scent, 30 ml in clear glass. Opening first to a private list in Canada and the US.
 
-- **hero** (immersive): Every bottle 30 ml. Every scent 40% perfume oil.
-- **story** (stacked): The gold wordmark, the lotus, and a gold cap
-- **cta**: Be among the first to hear
+- **hero** (split): Forty percent perfume oil.
+- **story** (stacked): 40%
+- **story** (split): One bottle for every scent.
+- **features** (list): A heavy glass base.
+- **cta**: Before launch, the list hears first.
 
-### Shop — `/shop`
-Sampéa's first bottle: 30 ml, 40% perfume oil. Prices aren't public yet, so the product page has a launch list where the price will be.
+### Request access — `/shop`
+Request access to Sampéa perfume oil. Join the private list in Canada and the US and hear first. Price on release. Names on release.
 
-- **story** (stacked): One bottle so far
-- **cta**: Something we haven't answered?
+- **story** (stacked): The list hears first.
+- **cta**: Rather write?
 
-### The Bottle — `/the-bottle`
-The gold SAMPÉA wordmark and lotus, rectangular clear glass on a heavy base, a spray pump and a gold cap. 30 ml in every bottle.
+### The bottle — `/the-bottle`
+A 30 ml rectangular bottle in clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent is 40 percent perfume oil.
 
-- **story** (split): Rectangular, clear, on a heavy base
-- **story** (split): SAMPÉA in gold, with a lotus
-- **cta**: The bottle is waiting in the shop
+- **story** (split): SAMPÉA and a lotus, in gold.
+- **story** (stacked): Forty percent in every scent.
+- **story** (split): A heavy glass base.
+- **story** (stacked): The same bottle, every time.
+- **cta**: Hear first.
 
 ### About — `/about`
-Sampéa is a perfume house launching in Canada and the US. Every bottle is 30 ml and every scent is 40% perfume oil. Not yet launched.
+Why Sampéa keeps it simple: a high concentration of perfume oil, one bottle for every scent, and a private list in Canada and the US first.
 
-- **story** (stacked): A perfume house, not yet launched
-- **cta**: Hear from us first
+- **story** (stacked): A perfume house that keeps it simple.
+- **features** (list): What the house holds to.
+- **cta**: Put your name down.
 
 ### FAQ — `/faq`
-Answers about Sampéa before launch: bottle size, perfume oil, where we're launching, and why there are no prices or scent names on the site yet.
+What 40 percent perfume oil means, where Sampéa will be available in Canada and the US, when it opens, and how to reach us by email.
 
-- **faq**: What we can tell you today
-- **cta**: Join the launch list
+- **faq**
+- **cta**: Hear first.
 
 ### Contact — `/contact`
-Write to Sampéa at contact@houseofsampea.com. We're a perfume house that hasn't launched yet, launching in Canada and the US.
+Write to Sampéa at contact@houseofsampea.com with questions about the bottle, the perfume oil or the private list for Canada and the US.
 
-- **contact**: Write to Sampéa
-- **cta**: Hear when we launch
+- **contact**: Write to us.
+- **cta**: Hear first.
 
 ### Privacy — `/privacy`
-How Sampéa handles the personal details you share on this site, including your email address when you join the launch list or write to us.
+How Sampéa handles the details you share when you join the private list or write to us, and how to ask for them to be changed or removed.
 
 - **prose**: Privacy policy
 
 ### Terms — `/terms`
-The terms for using the Sampéa website and shop, including the launch list, product information before launch, and how to contact us.
+The terms for using the Sampéa website, joining the private list and reading what we publish here, for visitors in Canada and the US.
 
 - **prose**: Terms of use
+
+## Normalisation notes
+The Studio adjusted the model's spec so it could not break the site:
+- /shop title: dropped the duplicate brand suffix
+- /the-bottle title: dropped the duplicate brand suffix
+- /about title: dropped the duplicate brand suffix
+- /faq title: dropped the duplicate brand suffix
+- /contact title: dropped the duplicate brand suffix
+- /privacy title: dropped the duplicate brand suffix
+- /terms title: dropped the duplicate brand suffix
+- footer: Blog link added (blog plugin installed)
 
 _Generated by Tyashin Website Studio. Edit through the Studio, not by hand._
