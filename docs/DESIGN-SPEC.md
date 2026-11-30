@@ -24,7 +24,7 @@ ecommerce · Perfume
 ### Home — `/`
 Sampéa perfume oil: 40 percent perfume oil in every scent, 30 ml in clear glass. Opening first to a private list in Canada and the US.
 
-- **hero** (split): Forty percent perfume oil.
+- **hero** (immersive): Forty percent perfume oil.
 - **story** (stacked): 40%
 - **story** (split): One bottle for every scent.
 - **features** (list): A heavy glass base.

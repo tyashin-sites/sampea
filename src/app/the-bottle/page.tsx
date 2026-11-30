@@ -28,11 +28,6 @@ export default function Page() {
         "paragraphs": [
           "The bottle carries the SAMPÉA wordmark and a lotus in gold, with a gold cap. The glass is clear and rectangular, so the perfume shows through it."
         ],
-        "image": {
-          "alt": "The gold SAMPÉA wordmark and lotus on clear glass",
-          "brief": "Use the supplied front render exactly as attached, cropped below the cap so no cap shows. Frame the gold wordmark and lotus as the subject.",
-          "aspect": "portrait"
-        },
         "imageSide": "right",
         "facts": [
           {
@@ -73,7 +68,9 @@ export default function Page() {
         "image": {
           "alt": "The thick clear glass base of the Sampéa bottle",
           "brief": "Use the supplied base render exactly as attached: the lower part of the bottle and its thick glass base, cropped well below the cap so no cap shows.",
-          "aspect": "landscape"
+          "aspect": "landscape",
+          "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/71a34a22915477b99c0624d6b946641baf97af8f7428c8c40201c0dd0166e799.jpg",
+          "focus": "bottom"
         },
         "imageSide": "left"
       } satisfies StoryProps)} />

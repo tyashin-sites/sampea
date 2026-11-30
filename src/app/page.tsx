@@ -14,7 +14,7 @@ export default function Page() {
     <>
       <JsonLd nodes={[organizationLd("Store"), websiteLd()]} />
       <Hero {...({
-        "variant": "split",
+        "variant": "immersive",
         "eyebrow": "Sampéa · Not yet launched",
         "headline": "Forty percent perfume oil.",
         "sub": "Thirty millilitres in clear glass. Opening first to a private list in Canada and the US.",
@@ -29,7 +29,9 @@ export default function Page() {
         "image": {
           "alt": "The clear rectangular Sampéa bottle on a dark ground",
           "brief": "Use the supplied hero render exactly as attached: the Sampéa bottle in the right third of the frame on a dark ground, cropped below the cap so no cap shows. Leave the left two thirds quiet for the headline.",
-          "aspect": "wide"
+          "aspect": "wide",
+          "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/b783cd1ba1eeaf0bac0f194fbee826b31ec39513061220e9ea4f2c1509673dac.jpg",
+          "focus": "right"
         }
       } satisfies HeroProps)} />
       <Story {...({
@@ -50,7 +52,8 @@ export default function Page() {
         "image": {
           "alt": "Front of the Sampéa bottle showing the gold SAMPÉA wordmark and lotus",
           "brief": "Use the supplied front render exactly as attached, cropped below the cap so no cap shows. The gold SAMPÉA wordmark and lotus should sit clearly in frame.",
-          "aspect": "portrait"
+          "aspect": "portrait",
+          "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/b66bc404a132fa39430960425cd3da981c2a808e0d02f39a7b9738e2a7084158.jpg"
         },
         "imageSide": "right"
       } satisfies StoryProps)} />
