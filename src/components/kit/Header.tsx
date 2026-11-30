@@ -4,9 +4,13 @@ import { CtaLink } from './CtaLink';
 import { MobileNav } from './MobileNav';
 import { BrandMark } from './BrandMark';
 import { CartLink } from '@/components/store/CartLink';
-import { storeClientConfig } from '@/lib/commerce';
+import { getStoreInfo, isPurchasable, storeClientConfig } from '@/lib/commerce';
 
-export function Header() {
+export async function Header() {
+  // A store that cannot take a payment yet (launch list, no prices) has
+  // nothing to put in a cart: the icon shows only once it can sell. Same
+  // rule, same cached read, as the buy box (lib/commerce.ts).
+  const showCart = siteConfig.commerce?.enabled ? isPurchasable(await getStoreInfo()) : false;
   return (
     <header className="site-header border-border bg-background/85 sticky top-0 z-50 border-b backdrop-blur-xl">
       <div className="header-bar container-x flex items-center justify-between gap-4">
@@ -29,7 +33,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {siteConfig.commerce?.enabled ? <CartLink client={storeClientConfig()} /> : null}
+          {showCart ? <CartLink client={storeClientConfig()} /> : null}
           {PRIMARY_CTA ? <CtaLink cta={PRIMARY_CTA} className="hidden sm:inline-flex" /> : null}
           <MobileNav nav={siteConfig.nav} cta={PRIMARY_CTA} />
         </div>

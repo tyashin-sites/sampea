@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-11-30T18:59:32.872Z",
+  "savedAt": "2026-11-30T19:39:31.163Z",
   "spec": {
     "brand": {
       "name": "Sampéa",
@@ -214,7 +214,7 @@
             "type": "cta",
             "eyebrow": "The list",
             "headline": "Hear first.",
-            "body": "Leave your name and we'll write to you before anyone else.",
+            "body": "Leave your name and we'll write to you first.",
             "primaryCta": {
               "label": "Request access",
               "href": "/shop"
@@ -520,7 +520,11 @@
       "perfume oil US",
       "perfume few others wear",
       "30 ml perfume oil"
-    ]
+    ],
+    "headerCta": {
+      "label": "Request access",
+      "href": "/shop"
+    }
   },
   "files": {
     "postcss.config.mjs": "f50058e0d309cdb3e7c25a1123337338641fb71e988572607d57f47209db1fd1",
@@ -538,14 +542,14 @@
     "src/components/kit/Features.tsx": "de1988600dbaed526df16a250623cef7678cb347d4baf1d72153834164569224",
     "src/components/kit/Footer.tsx": "97d57189ec3a1dcd6d31a9d6e9093a16d91658002bdd4e6c3b9583b22eae6710",
     "src/components/kit/Gallery.tsx": "d3b334b3b46ee080dc0306b5613974d103136e9207fbce97afa73cbe28f6dd11",
-    "src/components/kit/Header.tsx": "fdbaa72370b4d11c661c7342423ff71881d2dc29c10d69a1cbb98f19ae99c722",
-    "src/components/kit/Hero.tsx": "fb4b11e4521d1fd6380525ab9420a3fc1207af729234ebc1df4f7d171643bf3b",
+    "src/components/kit/Header.tsx": "2822a5757ec9359b4a92c3c9a336ebfba9403ec2d56c83e8b7c3248e81d05323",
+    "src/components/kit/Hero.tsx": "099bbe79663216c68595252c89b609c29cbe607184560019a8930e75b69a74ff",
     "src/components/kit/Icon.tsx": "d72a89ba10c96a429926f25b3077450e0a141bf1e051c2bc19b4d79178305549",
     "src/components/kit/JsonLd.tsx": "7135116c53cbb0a3e39a1161f50af4fa269c1e32ebdcde60bda5cedbb235c075",
     "src/components/kit/LeadForm.tsx": "8a86eddd1afaec716661ff14bc62b37ed2c3d80569b91fcd1fac5acfc737d784",
     "src/components/kit/MobileNav.tsx": "0f959f475b01bc07243af0b7dec0c86d9bae2777fc99dbb738e2c59af31ef293",
     "src/components/kit/Model3d.tsx": "4f7545ce9ffee99f4cd819c6c9f90e4a0e81c562a8e5768288263fe927019060",
-    "src/components/kit/Placeholder.tsx": "83b7167e5e8acf9900dfcf2c4062d27058316804e93364835146499bf2771f8b",
+    "src/components/kit/Placeholder.tsx": "fd653a5495ad5e5bdb7f5dd6eb9f9684cd8163d8db7f6fb2b7c8963b2a839321",
     "src/components/kit/Prose.tsx": "925e590400df48c9b155faa3cf9d5f610bfa755b9677f2a2730f6e39725490be",
     "src/components/kit/Reveal.tsx": "e53dd820e734f6763fc6352ed7e51c406de0a5ef598b9c4a95a8ee967de11168",
     "src/components/kit/SectionHeading.tsx": "691ccc9293737ce0b230e75f79ba96a3766bd991cb34023e8d14710ff93f7c77",
@@ -577,8 +581,8 @@
     "src/lib/utils.ts": "9304a861c8673bee09e0f12de31773abbde503b02e59dfd74763ddec2e37cf05",
     "src/middleware.ts": "8cf5a1c11e1d127c8b4b5ad52f3e7d4f1e43eb2f641d5728346c860f8d09186a",
     "tailwind.config.ts": "602d44f352dc503e122bfee252d1bbd981572c32b433e386c7875138d465ae91",
-    "src/config/site.ts": "7ddff6e778134ee522d39ebf0445b9afb1b7f9b5e727ec3285ef15f37f3be7c5",
-    "src/app/globals.css": "00e775bd9f00cf8571300a2cb7656a56d8caf898810be121b6a591b1b041c57c",
+    "src/config/site.ts": "679a781bcf3fd49941c59d13d2ce437316630dcd711fb95948df256df8a8fbfc",
+    "src/app/globals.css": "3335390250790f961db4a2af3df758dccbfa8a774b4d15c4619656a07455b206",
     "src/lib/fonts.ts": "95eb29096af9a7323ece1f1203c0b65308de5f17612b4c48c5a0e4e2fea09c77",
     "src/app/layout.tsx": "d580ec6b2745325bb9daa15d1ee9e3d2febc0d7011ffe581b1acd2ac6c5f95f1",
     "next.config.ts": "e67a4bc0e18777c8c1e72e02e9d61c70da338d52f428a2d0837939e5ece86685",
@@ -593,7 +597,7 @@
     "src/app/products/page.tsx": "3e5205039ee2d805cb3f9b2fc166071a363af7f981209e9cd31d25fe0fd36a56",
     "src/app/page.tsx": "fc54b33937013ae387703e9bd786aea7ddd990ed5b221b3c4ce2022d834f4801",
     "src/app/shop/page.tsx": "5582295037602710bdf45771c4bfc166f89bc171d4beec79a972bffd76c65da1",
-    "src/app/the-bottle/page.tsx": "8fc2156b9b589d930a1112235a17bb7a378ffaf2fa66b485b5f86dadcc523e1d",
+    "src/app/the-bottle/page.tsx": "b59340332f8e1fb2f7fb8d7dde983fe010a3a53472b2fc04659e1c6bb06a2387",
     "src/app/about/page.tsx": "1db7be32f418d51ae073c03a4e1aea5640d177cb98cae7799df4e3dc080d62c8",
     "src/app/faq/page.tsx": "ba04d1dd355821041ea7006cb6e96bb44acfb7e026a7292c5ae421e0e4b9441d",
     "src/app/contact/page.tsx": "a92b4901663c4049c1334f039a747193b97c71a86c0e9047fc184b9e267e5f3e",

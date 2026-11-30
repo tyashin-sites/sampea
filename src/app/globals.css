@@ -13,6 +13,7 @@ html:root {
   --brand-primary-contrast: #1C1A1F;
   --brand-accent: #B08D57;
   --brand-accent-soft: color-mix(in oklab, #B08D57 68%, #ffffff);
+  --brand-accent-contrast: #111111;
   --brand-ink: #4A2A3F;
   --brand-paper: #F3ECE0;
   --brand-bg: #1C1A1F;
@@ -378,7 +379,9 @@ html:root {
     border-color: var(--brand-accent);
   }
   .on-dark .btn-primary {
-    color: var(--brand-ink);
+    /* Picked by the renderer to reach AA on the accent: ink alone gave
+       plum-on-gold 4.01:1 (Sampéa, 2026-11-30). */
+    color: var(--brand-accent-contrast, var(--brand-ink));
     background-color: var(--brand-accent);
   }
   .on-dark .btn-primary:hover {
@@ -648,6 +651,26 @@ html:root {
       color-mix(in oklab, var(--brand-ink) 18%, transparent) 80%,
       transparent 100%
     );
+  }
+  /* A photo whose subject sits to one side: the copy takes the other side,
+     so the scrim comes from that side too (lg+, where the layout is split). */
+  @media (min-width: 1024px) {
+    .hero-immersive-scrim[data-copy='left'] {
+      background: linear-gradient(
+        to right,
+        color-mix(in oklab, var(--brand-ink) 90%, transparent) 0%,
+        color-mix(in oklab, var(--brand-ink) 86%, transparent) 42%,
+        transparent 58%
+      );
+    }
+    .hero-immersive-scrim[data-copy='right'] {
+      background: linear-gradient(
+        to left,
+        color-mix(in oklab, var(--brand-ink) 90%, transparent) 0%,
+        color-mix(in oklab, var(--brand-ink) 86%, transparent) 42%,
+        transparent 58%
+      );
+    }
   }
   .hero-immersive .eyebrow {
     color: color-mix(in oklab, var(--brand-paper) 88%, var(--brand-accent));

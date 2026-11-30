@@ -49,9 +49,12 @@ export function Placeholder({
   className,
   priority = false,
   sizes = '(min-width: 1024px) 50vw, 100vw',
+  imgClassName,
 }: {
   image: ImageBrief;
   className?: string;
+  /** Extra classes for the photo itself (a slot that places the subject its own way). */
+  imgClassName?: string;
   /** How wide the slot renders, so the browser picks the right srcSet file. */
   sizes?: string;
   /** Above-the-fold media (the hero): load eagerly, it is the LCP element. */
@@ -73,7 +76,8 @@ export function Placeholder({
           decoding="async"
           className={cn(
             'absolute inset-0 h-full w-full object-cover',
-            FOCUS[image.focus ?? 'center'] ?? 'object-center'
+            FOCUS[image.focus ?? 'center'] ?? 'object-center',
+            imgClassName
           )}
         />
       </div>

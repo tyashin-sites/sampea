@@ -73,8 +73,4 @@ export const TYASHIN_API_ORIGIN = "https://website-api.tyashin.com";
 export const TYASHIN_PROJECT_ID = "6af1ee7a2976dd881e839d60";
 
 /** The one primary action, used by the header, footer and mobile menu. */
-export const PRIMARY_CTA: Cta | null = WHATSAPP_URL
-  ? { label: 'WhatsApp us', href: WHATSAPP_URL }
-  : TEL_URL
-    ? { label: 'Call us', href: TEL_URL }
-    : { label: 'Contact us', href: '/contact' };
+export const PRIMARY_CTA: Cta | null = { label: "Request access", href: "/shop" };

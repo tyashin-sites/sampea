@@ -86,7 +86,7 @@ export default function Page() {
       <CtaBand {...({
         "eyebrow": "The list",
         "headline": "Hear first.",
-        "body": "Leave your name and we'll write to you before anyone else.",
+        "body": "Leave your name and we'll write to you first.",
         "primaryCta": {
           "label": "Request access",
           "href": "/shop"

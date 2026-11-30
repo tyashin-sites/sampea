@@ -63,19 +63,54 @@ export function Hero(props: HeroProps) {
     // cropped to a portrait full-bleed frame zooms into one detail (on
     // Sampéa, the cap the counsel hold keeps out of close-ups) and puts copy
     // over the busiest part. md+ is full-bleed with the copy on a scrim.
+    //
+    // A photo whose subject sits to one side (focus left/right) keeps that
+    // side clear: the copy takes the opposite 40%, and the frame is short
+    // and wide (about 46vw) so a wide photo is not cropped down to its
+    // subject (a 2400×810 render in an 86svh frame showed only the bottle,
+    // with the headline on top of it: Sampéa, 2026-11-30). "On the right"
+    // rarely means against the edge, so the crop is anchored three quarters
+    // of the way across, not at the edge. This needs room, so it starts at
+    // lg; below it the photo sits above the copy, as on phones.
+    const side = image.focus === 'left' || image.focus === 'right' ? image.focus : null;
+    const copySide = side === 'right' ? 'left' : side === 'left' ? 'right' : undefined;
+    const L = side
+      ? {
+          media: 'relative lg:absolute lg:inset-0 lg:-z-10',
+          photo: 'aspect-video w-full rounded-none lg:absolute lg:inset-0 lg:aspect-auto lg:h-full',
+          img: side === 'right' ? 'lg:object-[75%_50%]' : 'lg:object-[25%_50%]',
+          scrim: 'hero-immersive-scrim absolute inset-0 hidden lg:block',
+          frame:
+            'container-x flex flex-col justify-end pb-14 pt-10 lg:min-h-[min(86svh,46vw)] lg:justify-center lg:py-16',
+          copy:
+            side === 'left' ? 'max-w-3xl lg:ml-auto lg:max-w-[40%]' : 'max-w-3xl lg:max-w-[40%]',
+        }
+      : {
+          media: 'relative md:absolute md:inset-0 md:-z-10',
+          photo: 'aspect-video w-full rounded-none md:absolute md:inset-0 md:aspect-auto md:h-full',
+          img: undefined,
+          scrim: 'hero-immersive-scrim absolute inset-0 hidden md:block',
+          frame:
+            'container-x flex flex-col justify-end pb-14 pt-10 md:min-h-[86svh] md:pb-24 md:pt-40',
+          copy: 'max-w-3xl',
+        };
     return (
-      <section className="hero-immersive on-dark ink relative isolate overflow-hidden">
-        <div className="relative md:absolute md:inset-0 md:-z-10">
+      <section
+        className="hero-immersive on-dark ink relative isolate overflow-hidden"
+        data-focus={side ?? undefined}
+      >
+        <div className={L.media}>
           <Placeholder
             image={image}
             priority
-            className="aspect-video w-full rounded-none md:absolute md:inset-0 md:aspect-auto md:h-full"
+            className={L.photo}
+            imgClassName={L.img}
             sizes="100vw"
           />
-          <div className="hero-immersive-scrim absolute inset-0 hidden md:block" aria-hidden />
+          <div className={L.scrim} data-copy={copySide} aria-hidden />
         </div>
-        <div className="container-x flex flex-col justify-end pb-14 pt-10 md:min-h-[86svh] md:pb-24 md:pt-40">
-          <div className="max-w-3xl">
+        <div className={L.frame}>
+          <div className={L.copy}>
             {eyebrow ? <p className="eyebrow reveal">{eyebrow}</p> : null}
             <h1 className="tt-display reveal" style={{ animationDelay: '80ms' }}>
               {headline}
