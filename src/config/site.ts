@@ -30,7 +30,7 @@ export const siteConfig: SiteConfig = {
   },
   "nav": [
     {
-      "label": "Request access",
+      "label": "The collection",
       "href": "/shop"
     },
     {

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Placeholder, type ImageBrief } from './Placeholder';
 import { SectionHeading } from './SectionHeading';
 
@@ -10,6 +11,8 @@ export interface StoryProps {
   imageSide?: 'left' | 'right';
   /** Label/value facts ("Founded", "2011"). Only facts the customer gave. */
   facts?: { label: string; value: string }[];
+  /** Optional plain text link shown after the paragraphs. */
+  link?: { label: string; href: string };
 }
 
 export function Story({
@@ -20,6 +23,7 @@ export function Story({
   image,
   imageSide = 'right',
   facts,
+  link,
 }: StoryProps) {
   const copy = (
     <>
@@ -29,6 +33,16 @@ export function Story({
           <p key={i}>{p}</p>
         ))}
       </div>
+      {link ? (
+        <p className="mt-6" data-fx="rise">
+          <Link
+            href={link.href}
+            className="nav-link text-foreground/80 hover:text-foreground text-[15px] font-medium underline underline-offset-4 transition-colors"
+          >
+            {link.label}
+          </Link>
+        </p>
+      ) : null}
       {facts?.length ? (
         <dl className="mt-8 grid gap-6 sm:grid-cols-2" data-fx="stagger">
           {facts.map((f) => (

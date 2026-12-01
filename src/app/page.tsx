@@ -49,6 +49,10 @@ export default function Page() {
         "paragraphs": [
           "Rectangular clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent goes into the same bottle, so you know them by name."
         ],
+        "link": {
+          "label": "See the collection",
+          "href": "/shop"
+        },
         "image": {
           "alt": "Front of the Sampéa bottle showing the gold SAMPÉA wordmark and lotus",
           "brief": "Use the supplied front render exactly as attached, cropped below the cap so no cap shows. The gold SAMPÉA wordmark and lotus should sit clearly in frame.",

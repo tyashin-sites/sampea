@@ -5,12 +5,12 @@ import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 import { CategoryNav, ProductGrid } from '@/components/store';
 
 export const metadata = pageMetadata({
-  title: "Request access",
-  description: "Request access to Sampéa perfume oil. Join the private list in Canada and the US and hear first. Price on release. Names on release.",
+  title: "The collection.",
+  description: "The Sampéa collection: every scent is 40% perfume oil, in the same clear 30 ml bottle. For Canada and the US. Price on release.",
   path: "/shop",
 });
 
-const CRUMBS = [{"name":"Home","path":"/"},{"name":"Request access","path":"/shop"}];
+const CRUMBS = [{"name":"Home","path":"/"},{"name":"The collection","path":"/shop"}];
 
 export default function Page() {
   return (
@@ -19,7 +19,11 @@ export default function Page() {
       <Breadcrumbs items={CRUMBS} />
       <section className="section pb-0">
         <div className="container-x max-w-3xl">
-          <h1 className="tt-display reveal">Request access</h1>
+          <p className="eyebrow reveal">LE CERCLE SAMPÉA</p>
+          <h1 className="tt-display reveal mt-4">The collection.</h1>
+          <p className="prose-site text-muted reveal mt-6">
+            Each scent carries a name, not a list of notes: an invitation, a private sea, an oath. Every one is 40% perfume oil, in the same clear bottle. Choose one for yourself, or for one person you don&apos;t share. Not every scent will be in the first release.
+          </p>
         </div>
       </section>
       <Story {...({
@@ -27,8 +31,8 @@ export default function Page() {
         "eyebrow": "The list",
         "headline": "The list hears first.",
         "paragraphs": [
-          "Leave your name below and we'll write to you first.",
-          "Price on release. Names on release."
+          "Request access and we'll write to you when it opens.",
+          "Price on release."
         ],
         "imageSide": "right"
       } satisfies StoryProps)} />

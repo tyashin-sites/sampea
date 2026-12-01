@@ -11,9 +11,9 @@ const PAGES: { label: string; path: string; description: string }[] = [
     "description": "Sampéa perfume oil: 40 percent perfume oil in every scent, 30 ml in clear glass. Opening first to a private list in Canada and the US."
   },
   {
-    "label": "Request access",
+    "label": "The collection",
     "path": "/shop",
-    "description": "Request access to Sampéa perfume oil. Join the private list in Canada and the US and hear first. Price on release. Names on release."
+    "description": "The Sampéa collection: every scent is 40% perfume oil, in the same clear 30 ml bottle. For Canada and the US. Price on release."
   },
   {
     "label": "The bottle",
