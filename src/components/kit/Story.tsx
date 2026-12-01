@@ -11,7 +11,7 @@ export interface StoryProps {
   imageSide?: 'left' | 'right';
   /** Label/value facts ("Founded", "2011"). Only facts the customer gave. */
   facts?: { label: string; value: string }[];
-  /** Optional plain text link shown after the paragraphs. */
+  /** One plain text link after the paragraphs, to a page of this site. */
   link?: { label: string; href: string };
 }
 
@@ -37,7 +37,7 @@ export function Story({
         <p className="mt-6" data-fx="rise">
           <Link
             href={link.href}
-            className="nav-link text-foreground/80 hover:text-foreground text-[15px] font-medium underline underline-offset-4 transition-colors"
+            className="text-foreground/80 hover:text-foreground text-[15px] font-medium underline underline-offset-4 transition-colors"
           >
             {link.label}
           </Link>

@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "savedAt": "2026-11-30T23:54:08.885Z",
+  "savedAt": "2026-12-01T12:04:28.149Z",
   "spec": {
     "brand": {
       "name": "Sampéa",
       "shortName": "Sampéa",
       "tagline": "",
-      "description": "Perfume oil at 40 percent concentration, in one 30 ml clear glass bottle for every scent, opening first to a private list in Canada and the US.",
-      "voice": "Quiet and exact. Few words, plain facts, no selling. Speaks to one person as if the room is already dim."
+      "description": "Perfume oil for Canada and the US. Every scent is 40% perfume oil in the same 30 ml bottle of clear rectangular glass, known by its name.",
+      "voice": "Quiet and exact. Short sentences, plain words, no superlatives. Speaks to one person, unhurried, as if in a quiet room after dark. States what is true and stops."
     },
     "design": {
-      "thesis": "A quiet room after dark: ink and plum grounds, cream type set light and large, and a single gold hairline where the eye should rest.",
+      "thesis": "A quiet room after dark: ink and plum grounds with cream between, one thread of gold for hairlines and labels, and large light Fraunces saying only what is true about one clear bottle.",
       "palette": {
         "primary": "#F3ECE0",
         "onPrimary": "#1C1A1F",
@@ -20,7 +20,7 @@
         "ink": "#4A2A3F"
       },
       "headingFont": "fraunces",
-      "bodyFont": "manrope",
+      "bodyFont": "dm-sans",
       "radius": "sharp",
       "motion": "subtle",
       "style": "luxury"
@@ -30,12 +30,12 @@
         "path": "/",
         "label": "Home",
         "title": "Sampéa | A perfume house",
-        "description": "Sampéa perfume oil: 40 percent perfume oil in every scent, 30 ml in clear glass. Opening first to a private list in Canada and the US.",
+        "description": "Sampéa perfume oil for Canada and the US. Every scent is 40% perfume oil in the same 30 ml clear glass bottle. Request access to the private list.",
         "inNav": false,
         "sections": [
           {
             "type": "hero",
-            "variant": "immersive",
+            "variant": "split",
             "eyebrow": "Sampéa · Not yet launched",
             "headline": "Forty percent perfume oil.",
             "sub": "Thirty millilitres in clear glass. Opening first to a private list in Canada and the US.",
@@ -48,16 +48,21 @@
               "href": "/the-bottle"
             },
             "image": {
-              "alt": "The clear rectangular Sampéa bottle on a dark ground",
-              "brief": "Use the supplied hero render exactly as attached: the Sampéa bottle in the right third of the frame on a dark ground, cropped below the cap so no cap shows. Leave the left two thirds quiet for the headline.",
-              "aspect": "wide",
-              "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/b783cd1ba1eeaf0bac0f194fbee826b31ec39513061220e9ea4f2c1509673dac.jpg",
-              "focus": "right"
-            }
+              "alt": "The Sampéa bottle in warm low light, SAMPÉA and a lotus in gold on clear glass.",
+              "brief": "Use the attached hero render exactly as supplied: the Sampéa bottle in the right third of a dark ink frame, cropped below the cap, SAMPÉA and the gold lotus visible. Leave the left two thirds quiet for the headline.",
+              "aspect": "landscape",
+              "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/f91b96f78e13bd657e3ed3adeb5ddcd0f92bb73a0dccafe0748ce408ff1ceba6.jpg",
+              "focus": "top"
+            },
+            "facts": [
+              "30 ml",
+              "40% perfume oil"
+            ]
           },
           {
             "type": "story",
             "variant": "stacked",
+            "eyebrow": "The number",
             "headline": "40%",
             "paragraphs": [
               "An eau de parfum is typically around 15 percent perfume oil. A parfum, about 20 to 24 percent. Every Sampéa scent is 40 percent."
@@ -73,59 +78,61 @@
               "Rectangular clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent goes into the same bottle, so you know them by name."
             ],
             "image": {
-              "alt": "Front of the Sampéa bottle showing the gold SAMPÉA wordmark and lotus",
-              "brief": "Use the supplied front render exactly as attached, cropped below the cap so no cap shows. The gold SAMPÉA wordmark and lotus should sit clearly in frame.",
+              "alt": "SAMPÉA and a gold lotus on the clear rectangular bottle.",
+              "brief": "Use the attached front render as supplied: the bottle straight on, cropped below the cap, SAMPÉA and the gold lotus centred, on a plum or ink ground.",
               "aspect": "portrait",
-              "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/b66bc404a132fa39430960425cd3da981c2a808e0d02f39a7b9738e2a7084158.jpg"
+              "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/80503cb26fc4d2623ac2f59301a6739bdf30410f648320b695b364f01e984d23.jpg",
+              "focus": "top"
             },
-            "imageSide": "right"
+            "imageSide": "right",
+            "link": {
+              "label": "See the collection",
+              "href": "/shop"
+            }
           },
           {
-            "type": "features",
-            "variant": "list",
+            "type": "story",
+            "variant": "stacked",
             "headline": "A heavy glass base.",
-            "intro": "Thick, clear glass under the perfume. It catches the light from every side.",
-            "items": [],
-            "dark": true
+            "paragraphs": [
+              "Thick, clear glass under the perfume. It catches the light from every side."
+            ],
+            "image": {
+              "alt": "The heavy clear glass base of the Sampéa bottle.",
+              "brief": "Use the attached render of the lower half of the bottle as supplied: the heavy clear base holding the light, cropped well below the cap, wide and dark around it.",
+              "aspect": "wide",
+              "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/ac757a69226d252af1b068820249bf6771a48001fa4bfd8e9841707f237edf7e.jpg",
+              "focus": "top"
+            },
+            "imageSide": "left"
           },
           {
             "type": "cta",
-            "eyebrow": "The list",
             "headline": "Before launch, the list hears first.",
             "body": "Names, prices and the release date stay private until launch. Leave your name and we'll write to you first.",
             "primaryCta": {
               "label": "Request access",
               "href": "/shop"
-            },
-            "note": "Or write to contact@houseofsampea.com."
+            }
           }
         ]
       },
       {
         "path": "/shop",
-        "label": "Request access",
-        "title": "Request access",
-        "description": "Request access to Sampéa perfume oil. Join the private list in Canada and the US and hear first. Price on release. Names on release.",
-        "heading": "Request access",
+        "label": "The collection",
+        "title": "The collection.",
+        "description": "The Sampéa collection: named scents, each 40% perfume oil in the same 30 ml clear glass bottle. Price on release. Request access to hear first.",
+        "heading": "The collection.",
+        "eyebrow": "LE CERCLE SAMPÉA",
+        "intro": "Each scent carries a name, not a list of notes: an invitation, a private sea, an oath. Every one is 40% perfume oil, in the same clear bottle. Choose one for yourself, or for one person you don't share. Not every scent will be in the first release.",
         "inNav": true,
         "sections": [
           {
-            "type": "story",
-            "variant": "stacked",
-            "eyebrow": "The list",
-            "headline": "The list hears first.",
-            "paragraphs": [
-              "Leave your name below and we'll write to you first.",
-              "Price on release. Names on release."
-            ],
-            "imageSide": "right"
-          },
-          {
             "type": "cta",
-            "headline": "Rather write?",
-            "body": "Or write to contact@houseofsampea.com.",
+            "headline": "Price on release.",
+            "body": "Request access and we'll write to you when it opens.",
             "primaryCta": {
-              "label": "Write to us",
+              "label": "Request access",
               "href": "mailto:contact@houseofsampea.com"
             }
           }
@@ -134,23 +141,28 @@
       {
         "path": "/the-bottle",
         "label": "The bottle",
-        "title": "The bottle",
-        "description": "A 30 ml rectangular bottle in clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent is 40 percent perfume oil.",
-        "heading": "The bottle",
+        "title": "The bottle: 30 ml of 40% perfume oil",
+        "description": "One bottle for every Sampéa scent: 30 ml of 40% perfume oil in rectangular clear glass on a heavy base, with SAMPÉA and a lotus in gold.",
+        "heading": "The bottle.",
+        "eyebrow": "30 ml · 40% perfume oil",
+        "intro": "Every Sampéa scent goes into this one bottle. Here is what it is made of.",
         "inNav": true,
         "sections": [
           {
             "type": "story",
             "variant": "split",
-            "eyebrow": "The mark",
-            "headline": "SAMPÉA and a lotus, in gold.",
+            "eyebrow": "The glass",
+            "headline": "Clear rectangular glass, marked in gold.",
             "paragraphs": [
-              "The bottle carries the SAMPÉA wordmark and a lotus in gold, with a gold cap. The glass is clear and rectangular, so the perfume shows through it."
+              "The bottle is a clear glass rectangle, so the perfume oil shows through. It holds 30 ml and has a spray.",
+              "SAMPÉA and a lotus are marked on it in gold. Nothing else is written on the glass."
             ],
             "image": {
-              "alt": "The gold SAMPÉA wordmark and lotus on clear glass",
-              "brief": "Use the supplied front render exactly as attached, cropped below the cap so no cap shows. Frame the gold wordmark and lotus as the subject.",
-              "aspect": "portrait"
+              "alt": "SAMPÉA and a gold lotus on the clear rectangular bottle.",
+              "brief": "Use the attached front render as supplied: the bottle straight on, cropped below the cap, on an ink ground with soft side light.",
+              "aspect": "portrait",
+              "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/80503cb26fc4d2623ac2f59301a6739bdf30410f648320b695b364f01e984d23.jpg",
+              "focus": "top"
             },
             "imageSide": "right",
             "facts": [
@@ -167,61 +179,61 @@
                 "value": "Clear, rectangular"
               },
               {
-                "label": "Use",
+                "label": "Base",
+                "value": "Heavy, thick glass"
+              },
+              {
+                "label": "Marks",
+                "value": "SAMPÉA and a lotus in gold"
+              },
+              {
+                "label": "Dispenser",
                 "value": "Spray"
               }
             ]
           },
           {
             "type": "story",
-            "variant": "stacked",
-            "eyebrow": "Concentration",
-            "headline": "Forty percent in every scent.",
-            "paragraphs": [
-              "Every Sampéa scent is 40 percent perfume oil. An eau de parfum is typically around 15 percent, and a parfum about 20 to 24 percent.",
-              "Each bottle holds 30 ml."
-            ],
-            "imageSide": "right"
-          },
-          {
-            "type": "story",
             "variant": "split",
             "eyebrow": "The base",
-            "headline": "A heavy glass base.",
+            "headline": "Thick glass under the perfume.",
             "paragraphs": [
-              "Thick, clear glass sits under the perfume and catches the light from every side."
+              "The bottle stands on a heavy base of thick, clear glass. It catches the light from every side."
             ],
             "image": {
-              "alt": "The thick clear glass base of the Sampéa bottle",
-              "brief": "Use the supplied base render exactly as attached: the lower part of the bottle and its thick glass base, cropped well below the cap so no cap shows.",
-              "aspect": "landscape",
-              "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/71a34a22915477b99c0624d6b946641baf97af8f7428c8c40201c0dd0166e799.jpg",
-              "focus": "bottom"
+              "alt": "The heavy clear glass base of the Sampéa bottle catching light",
+              "brief": "Use the attached base render as supplied: the lower part of the bottle and its thick clear base, light passing through, cropped well below the cap.",
+              "aspect": "square"
             },
             "imageSide": "left"
           },
           {
             "type": "story",
-            "variant": "stacked",
-            "eyebrow": "By name",
-            "headline": "The same bottle, every time.",
+            "variant": "split",
+            "eyebrow": "One bottle",
+            "headline": "Every scent, the same bottle.",
             "paragraphs": [
-              "Every scent goes into this one bottle. You tell them apart by name, not by the bottle."
+              "There is one bottle for the whole house. Every scent goes into it, so you know them by name.",
+              "And every one inside is 40% perfume oil."
             ],
-            "imageSide": "right"
+            "image": {
+              "alt": "Close view of the gold SAMPÉA mark and lotus on clear glass",
+              "brief": "Use the attached detail render as supplied: the gold SAMPÉA mark and lotus on the glass, close, cropped below the cap so no part of the top shows.",
+              "aspect": "portrait"
+            },
+            "imageSide": "right",
+            "link": {
+              "label": "See the collection",
+              "href": "/shop"
+            }
           },
           {
             "type": "cta",
-            "eyebrow": "The list",
-            "headline": "Hear first.",
+            "headline": "Request access.",
             "body": "Leave your name and we'll write to you first.",
             "primaryCta": {
               "label": "Request access",
               "href": "/shop"
-            },
-            "secondaryCta": {
-              "label": "Write to us",
-              "href": "mailto:contact@houseofsampea.com"
             }
           }
         ]
@@ -229,58 +241,57 @@
       {
         "path": "/about",
         "label": "About",
-        "title": "About",
-        "description": "Why Sampéa keeps it simple: a high concentration of perfume oil, one bottle for every scent, and a private list in Canada and the US first.",
-        "heading": "About Sampéa",
+        "title": "About: a perfume oil house for Canada and the US",
+        "description": "Sampéa keeps it simple: 40% perfume oil, one 30 ml bottle for every scent, and a private list that hears first. For Canada and the US.",
+        "heading": "About Sampéa.",
+        "eyebrow": "About",
+        "intro": "Sampéa makes perfume oil and keeps the rest simple.",
         "inNav": true,
         "sections": [
           {
             "type": "story",
             "variant": "stacked",
-            "eyebrow": "Why",
-            "headline": "A perfume house that keeps it simple.",
+            "eyebrow": "Who it is for",
+            "headline": "For people who want a perfume few others wear.",
             "paragraphs": [
-              "Sampéa makes perfume oil for people in Canada and the US who want a perfume few others wear.",
-              "There are three decisions behind it, and nothing else."
+              "Sampéa makes perfume oil for Canada and the US. Each scent carries a name rather than a list of notes. You choose one for yourself, or for one person you don't share.",
+              "The house opens to a private list first. The people on it hear before anyone else."
             ],
             "imageSide": "right"
           },
           {
             "type": "features",
             "variant": "list",
-            "headline": "What the house holds to.",
+            "eyebrow": "How the house works",
+            "headline": "The house keeps it simple.",
             "items": [
               {
                 "title": "A high concentration",
-                "body": "Every scent is 40 percent perfume oil.",
+                "body": "Every scent is 40% perfume oil. An eau de parfum is typically around 15 percent.",
                 "icon": "Droplets"
               },
               {
-                "title": "One bottle",
-                "body": "Every scent goes into the same 30 ml bottle of clear glass. You know them by name.",
+                "title": "One bottle for every scent",
+                "body": "30 ml of clear rectangular glass on a heavy base. You tell the scents apart by name.",
                 "icon": "Gem",
                 "href": "/the-bottle"
               },
               {
-                "title": "A private list first",
-                "body": "The list hears before the public does, in Canada and the US.",
-                "icon": "Lock",
+                "title": "The list hears first",
+                "body": "Sampéa opens to a private list before a public one. Leave your name and we'll write to you first.",
+                "icon": "Mail",
                 "href": "/shop"
               }
-            ]
+            ],
+            "columns": 3
           },
           {
             "type": "cta",
-            "eyebrow": "The list",
-            "headline": "Put your name down.",
-            "body": "We'll write to you first.",
+            "headline": "Leave your name.",
+            "body": "Join the list on the collection page, or write to contact@houseofsampea.com.",
             "primaryCta": {
               "label": "Request access",
               "href": "/shop"
-            },
-            "secondaryCta": {
-              "label": "Write to us",
-              "href": "mailto:contact@houseofsampea.com"
             }
           }
         ]
@@ -288,25 +299,39 @@
       {
         "path": "/faq",
         "label": "FAQ",
-        "title": "FAQ",
-        "description": "What 40 percent perfume oil means, where Sampéa will be available in Canada and the US, when it opens, and how to reach us by email.",
-        "heading": "Questions",
+        "title": "FAQ: perfume oil, the bottle and the list",
+        "description": "What 40% perfume oil means, what is in the 30 ml bottle, where Sampéa is offered, how the private list works and how to write to the house.",
+        "heading": "Questions.",
+        "eyebrow": "FAQ",
+        "intro": "Short answers about the perfume oil, the bottle and the list.",
         "inNav": false,
         "sections": [
           {
             "type": "faq",
             "items": [
               {
-                "q": "What is 40% perfume oil?",
-                "a": "It means 40 percent of what is in the bottle is perfume oil. An eau de parfum is typically around 15 percent perfume oil, and a parfum about 20 to 24 percent. Every Sampéa scent is 40 percent."
+                "q": "What does 40% perfume oil mean?",
+                "a": "Forty percent of what is in the bottle is perfume oil. An eau de parfum is typically around 15 percent perfume oil, and a parfum about 20 to 24 percent. Every Sampéa scent is 40 percent."
               },
               {
-                "q": "Where will Sampéa be available?",
-                "a": "In Canada and the US."
+                "q": "How much is in a bottle?",
+                "a": "30 ml. Every scent comes in the same rectangular clear glass bottle on a heavy base, with a spray."
               },
               {
-                "q": "When does it launch?",
-                "a": "The release date is not public yet, and names and prices stay private until then. Join the list on the Request access page and we'll write to you first."
+                "q": "Why does every scent use the same bottle?",
+                "a": "There is one bottle for the whole house. Every scent goes into it, so you know them by name."
+              },
+              {
+                "q": "Where is Sampéa offered?",
+                "a": "Canada and the US."
+              },
+              {
+                "q": "When can I buy it?",
+                "a": "Names, prices and the release date are not public yet. Join the list on the collection page and we'll write to you first."
+              },
+              {
+                "q": "Are the bottle images photographs?",
+                "a": "No. They are 3D renders of the Sampéa bottle."
               },
               {
                 "q": "How do I get in touch?",
@@ -316,38 +341,35 @@
           },
           {
             "type": "cta",
-            "eyebrow": "The list",
-            "headline": "Hear first.",
-            "body": "Leave your name and we'll write to you.",
+            "headline": "The list hears first.",
+            "body": "Leave your name on the collection page and we'll write to you first.",
             "primaryCta": {
               "label": "Request access",
               "href": "/shop"
             },
-            "secondaryCta": {
-              "label": "Write to us",
-              "href": "mailto:contact@houseofsampea.com"
-            }
+            "note": "Other questions: contact@houseofsampea.com"
           }
         ]
       },
       {
         "path": "/contact",
         "label": "Contact",
-        "title": "Contact",
-        "description": "Write to Sampéa at contact@houseofsampea.com with questions about the bottle, the perfume oil or the private list for Canada and the US.",
-        "heading": "Contact",
+        "title": "Contact: write to Sampéa",
+        "description": "Write to Sampéa at contact@houseofsampea.com about the perfume oil, the 30 ml bottle or the private list for Canada and the US.",
+        "heading": "Write to Sampéa.",
+        "eyebrow": "Contact",
+        "intro": "Questions about the perfume oil, the bottle or the list come to one address.",
         "inNav": false,
         "sections": [
           {
             "type": "contact",
-            "headline": "Write to us.",
-            "body": "Questions about the bottle, the perfume oil or the list: email is the way to reach us."
+            "headline": "One address.",
+            "body": "Email is the direct way to reach Sampéa. Write about a scent, the bottle or the list."
           },
           {
             "type": "cta",
-            "eyebrow": "The list",
-            "headline": "Hear first.",
-            "body": "Leave your name and we'll write to you.",
+            "headline": "Or leave your name.",
+            "body": "Join the list on the collection page and we'll write to you first.",
             "primaryCta": {
               "label": "Request access",
               "href": "/shop"
@@ -358,44 +380,55 @@
       {
         "path": "/privacy",
         "label": "Privacy",
-        "title": "Privacy",
-        "description": "How Sampéa handles the details you share when you join the private list or write to us, and how to ask for them to be changed or removed.",
-        "heading": "Privacy",
+        "title": "Privacy policy",
+        "description": "How Sampéa handles the details you share when you join the private list or write to contact@houseofsampea.com, and how to ask about them.",
+        "heading": "Privacy.",
         "inNav": false,
         "sections": [
           {
             "type": "prose",
-            "headline": "Privacy policy",
-            "intro": "This policy explains how Sampéa handles the personal details you share through this website.",
+            "headline": "How we handle your details",
+            "intro": "This policy explains what Sampéa collects through this site and what we do with it.",
             "blocks": [
+              {
+                "heading": "Who we are",
+                "paragraphs": [
+                  "This site belongs to Sampéa, a perfume oil house offering its scents in Canada and the US. You can reach us at contact@houseofsampea.com."
+                ]
+              },
               {
                 "heading": "What we collect",
                 "paragraphs": [
-                  "We collect the details you give us: your name and email address when you join the list, and whatever you include when you write to contact@houseofsampea.com. If you buy from us, the details needed to complete and deliver your order are collected at checkout."
+                  "We collect only what you give us and what the site needs to work."
+                ],
+                "bullets": [
+                  "Your name and email address, when you join the private list or request access",
+                  "Anything you write to us by email",
+                  "Basic technical information your browser sends when you load a page, used to run and secure the site"
                 ]
               },
               {
                 "heading": "How we use it",
                 "paragraphs": [
-                  "We use your details to write to you about Sampéa, to answer your messages and to handle any order you place. We don't sell your personal details."
+                  "We use your name and email to write to you about Sampéa, including when the collection opens, and to answer messages you send. We do not sell your details."
                 ]
               },
               {
-                "heading": "Cookies",
+                "heading": "Who else sees it",
                 "paragraphs": [
-                  "The site uses the cookies it needs to work, for example to keep your cart and checkout running."
+                  "The companies that host this site and run the store and the list process your details on our behalf, only to provide those services."
                 ]
               },
               {
                 "heading": "Your choices",
                 "paragraphs": [
-                  "You can ask to see, correct or remove the details we hold about you, or leave the list at any time, by writing to contact@houseofsampea.com."
+                  "You can leave the list at any time. You can also ask to see, correct or delete the details we hold about you. Write to contact@houseofsampea.com."
                 ]
               },
               {
                 "heading": "Changes",
                 "paragraphs": [
-                  "If this policy changes, the updated version will be published on this page."
+                  "If this policy changes, we will update this page."
                 ]
               }
             ]
@@ -405,44 +438,50 @@
       {
         "path": "/terms",
         "label": "Terms",
-        "title": "Terms",
-        "description": "The terms for using the Sampéa website, joining the private list and reading what we publish here, for visitors in Canada and the US.",
-        "heading": "Terms",
+        "title": "Terms of use",
+        "description": "The terms for using the Sampéa website, joining the private list and writing to the house. Sampéa is offered in Canada and the US.",
+        "heading": "Terms.",
         "inNav": false,
         "sections": [
           {
             "type": "prose",
-            "headline": "Terms of use",
-            "intro": "These terms apply when you use the Sampéa website. By using it, you accept them.",
+            "headline": "Using this site",
+            "intro": "These terms apply to anyone who uses the Sampéa website.",
             "blocks": [
               {
-                "heading": "The website",
+                "heading": "Agreement",
                 "paragraphs": [
-                  "The text, images and marks on this site belong to Sampéa. Bottle images are 3D renders of the Sampéa bottle. Please don't copy or reuse them without our written permission."
+                  "This site is run by Sampéa. By using it, you agree to these terms. If you do not agree, please do not use the site."
                 ]
               },
               {
-                "heading": "The list",
+                "heading": "Product information",
                 "paragraphs": [
-                  "Joining the list means we may write to you about Sampéa. It does not reserve a product or a price. You can leave the list at any time by writing to contact@houseofsampea.com."
+                  "Nothing on this site is a final offer of sale. Details, availability and prices are set when a scent is released, and we may change any description on this site before then."
                 ]
               },
               {
-                "heading": "Orders",
+                "heading": "Images",
                 "paragraphs": [
-                  "When products are offered for sale, the terms of each sale, including price and delivery, will be shown at checkout before you pay."
+                  "Bottle images on this site are 3D renders of the Sampéa bottle."
                 ]
               },
               {
-                "heading": "Changes",
+                "heading": "Our name and content",
                 "paragraphs": [
-                  "We may update these terms. The current version is always the one on this page."
+                  "The Sampéa name, the lotus mark, and the text and images on this site belong to Sampéa. Please don't copy or reuse them without our written permission."
                 ]
               },
               {
-                "heading": "Contact",
+                "heading": "Limits",
                 "paragraphs": [
-                  "Questions about these terms can go to contact@houseofsampea.com."
+                  "We work to keep the information here accurate, but the site is provided as it is. To the extent the law allows, Sampéa is not liable for losses arising from use of the site."
+                ]
+              },
+              {
+                "heading": "Questions",
+                "paragraphs": [
+                  "Write to contact@houseofsampea.com."
                 ]
               }
             ]
@@ -451,11 +490,15 @@
       }
     ],
     "footer": {
-      "blurb": "Forty percent perfume oil. Thirty millilitres in clear glass. Bottle images are 3D renders of the Sampéa bottle.",
+      "blurb": "Perfume oil for Canada and the US. Every scent 40%, every bottle 30 ml. Bottle images are 3D renders of the Sampéa bottle.",
       "columns": [
         {
           "heading": "Sampéa",
           "links": [
+            {
+              "label": "The collection",
+              "href": "/shop"
+            },
             {
               "label": "The bottle",
               "href": "/the-bottle"
@@ -463,10 +506,6 @@
             {
               "label": "About",
               "href": "/about"
-            },
-            {
-              "label": "Request access",
-              "href": "/shop"
             },
             {
               "label": "Blog",
@@ -491,24 +530,36 @@
     },
     "assetDebt": [
       {
-        "item": "Hero render: the Sampéa bottle in the right third on a dark ground, cropped below the cap, used exactly as attached",
+        "item": "Hero render: the bottle in the right third of a dark frame, cropped below the cap (use the attached file as supplied)",
         "neededFor": "Home hero"
       },
       {
-        "item": "Front render showing the gold SAMPÉA wordmark and lotus, cropped below the cap",
-        "neededFor": "Home 'One bottle for every scent' and The bottle page mark section"
+        "item": "Front render of the bottle, cropped below the cap, SAMPÉA and gold lotus visible",
+        "neededFor": "Home bottle section and The bottle page, first section"
       },
       {
-        "item": "Base render showing the thick clear glass base, cropped below the cap",
-        "neededFor": "The bottle page base section"
+        "item": "Render of the heavy clear glass base, cropped below the cap",
+        "neededFor": "Home base band and The bottle page, base section"
       },
       {
-        "item": "Confirm 'gold cap' wording is final (mentioned once, on The bottle page)",
-        "neededFor": "The bottle page copy"
+        "item": "Close detail render of the gold SAMPÉA mark and lotus, no part of the cap in frame",
+        "neededFor": "The bottle page, one bottle section"
       },
       {
-        "item": "Legal review of the privacy policy and terms of use for Canada and the US, including governing law",
-        "neededFor": "/privacy and /terms"
+        "item": "Each scent's catalogue entry in the Tyashin store, named as 'SAMPÉA · NN · NAME', launch list enabled, no price, no notes",
+        "neededFor": "The collection (/shop) and product pages"
+      },
+      {
+        "item": "Sampéa logo file (wordmark and lotus)",
+        "neededFor": "Header and footer"
+      },
+      {
+        "item": "Legal entity name and governing law (to confirm)",
+        "neededFor": "Terms and Privacy pages"
+      },
+      {
+        "item": "Legal review of the generic privacy and terms text",
+        "neededFor": "Privacy and Terms pages before go-live"
       }
     ],
     "seoKeywords": [
@@ -518,13 +569,13 @@
       "high concentration perfume oil",
       "perfume oil Canada",
       "perfume oil US",
-      "perfume few others wear",
       "30 ml perfume oil"
     ],
     "headerCta": {
       "label": "Request access",
       "href": "/shop"
-    }
+    },
+    "launchNote": "Pre-launch. Nothing is sold. Request access leads to the collection page, where visitors join the launch list on each product page; contact@houseofsampea.com is the quiet alternative. The not-launched"
   },
   "files": {
     "postcss.config.mjs": "f50058e0d309cdb3e7c25a1123337338641fb71e988572607d57f47209db1fd1",
@@ -554,7 +605,7 @@
     "src/components/kit/Reveal.tsx": "e53dd820e734f6763fc6352ed7e51c406de0a5ef598b9c4a95a8ee967de11168",
     "src/components/kit/SectionHeading.tsx": "691ccc9293737ce0b230e75f79ba96a3766bd991cb34023e8d14710ff93f7c77",
     "src/components/kit/Stats.tsx": "9071f61ffc91ee753afb378ff67d3b32edfa18900ddb8b94a928ba18d1ce13f5",
-    "src/components/kit/Story.tsx": "8a412b396292d264e7933f187b5582ce6e090a9f02681391a4d5c8ab22d0e96b",
+    "src/components/kit/Story.tsx": "15158a64e15b947ec0420b523559d7d10930bb1d0abeec87111b3de68e41e6a4",
     "src/components/kit/Testimonials.tsx": "d854a6f04ceb42f38d67a6fe0bef6c2725f0875810b63c668c7f85e80b151842",
     "src/components/kit/index.ts": "8a64aa6cf9249eb5d2eced2e1290a52db571cf27666e774940e3f99fa98858ee",
     "src/components/store/AddToCart.tsx": "6e21851a3ebf4dda83d2730d5510cef5d809d72873311301c2537a234479dfca",
@@ -562,7 +613,7 @@
     "src/components/store/CartLink.tsx": "32e6063cd2c16d268425a843da72d00ad986b5c4e7dc3636c93add897e2af2cf",
     "src/components/store/CartView.tsx": "2a1c784351e66d9e45147e045fa930a19a44a67ee64f57910336f9efb3a80f1a",
     "src/components/store/CategoryNav.tsx": "4f61dff49ffbf82376a562d0e8d77584e58fe85b881f0ff37045645bddec48a1",
-    "src/components/store/LaunchList.tsx": "540d1b6da0a6fdf23a1a2c4e1e8533b015ae1308b124608fbd96087cc01339ba",
+    "src/components/store/LaunchList.tsx": "8b413338391bb7a99cda4e7a0641d51aff6f7efcdc9f5e040961eae3cdd71119",
     "src/components/store/ProductCard.tsx": "df75f791578201d4e44b31d29606545bd43492ae1c11720680a79deb4edb51b2",
     "src/components/store/ProductGallery.tsx": "f1356369401067e57c8ed85ea40dbfd4e9588724e749aa1060f5faacde8193d8",
     "src/components/store/ProductGrid.tsx": "e4576988c932bb6de32d9b080a402b65d1ac4427b20497d0bff4eb9c00fe835b",
@@ -577,31 +628,31 @@
     "src/lib/img.ts": "51ea585bdde43a720f37f477a3741494961cf3f4dcae054425d53246e450d383",
     "src/lib/schema.ts": "26869ce10f33779604a9f833e8dfe290fee8d933dc3c6356f4bd113b072d530a",
     "src/lib/seo.ts": "1caee48b18a251354127f4a6977be6fcca51f30b51f91e7c66689d9eb143069b",
-    "src/lib/site-config.ts": "059323541b3f9ff11946f53d27c337302614087a8bb6fd489db27212bd3f82fe",
+    "src/lib/site-config.ts": "b2a3dd36dd7a77df970cd70faad99aef884e7779edc1bcf7d9f7a2cc5f115e1f",
     "src/lib/utils.ts": "9304a861c8673bee09e0f12de31773abbde503b02e59dfd74763ddec2e37cf05",
     "src/middleware.ts": "8cf5a1c11e1d127c8b4b5ad52f3e7d4f1e43eb2f641d5728346c860f8d09186a",
     "tailwind.config.ts": "602d44f352dc503e122bfee252d1bbd981572c32b433e386c7875138d465ae91",
-    "src/config/site.ts": "679a781bcf3fd49941c59d13d2ce437316630dcd711fb95948df256df8a8fbfc",
+    "src/config/site.ts": "c6248bdc00200f7fb7b2b772cff8f9d75405655e44ea46363e18159343fa374d",
     "src/app/globals.css": "3335390250790f961db4a2af3df758dccbfa8a774b4d15c4619656a07455b206",
-    "src/lib/fonts.ts": "95eb29096af9a7323ece1f1203c0b65308de5f17612b4c48c5a0e4e2fea09c77",
-    "src/app/layout.tsx": "d580ec6b2745325bb9daa15d1ee9e3d2febc0d7011ffe581b1acd2ac6c5f95f1",
+    "src/lib/fonts.ts": "3e07955938f1ab25980a3243ee7ddd481a9de329e630276ba3f1d15476f4de84",
+    "src/app/layout.tsx": "f1685742ccf11aeae47ecbf48d2459e120bbe07e1b1615f1d5faa77641c610af",
     "next.config.ts": "e67a4bc0e18777c8c1e72e02e9d61c70da338d52f428a2d0837939e5ece86685",
     "src/lib/site-routes.ts": "cc592e89d6332f6b7e2836cdb76bcf8669a5458b1a2f3b71fc2c6827be95936d",
-    "src/app/llms.txt/route.ts": "cb696c3da3fe33ebd5ccc4895aa3e92afece0da76ea154b9cc95fd5d7e5e3a4e",
+    "src/app/llms.txt/route.ts": "382e07bc4334545a3a0ea3101ab70af2741626aeb4b8144c59daee21b9766f41",
     "src/app/icon.svg": "142df7d005134eed53c52749e01cb51db9b5cb9e646100fd9a4003f3eaee9c41",
-    "docs/DESIGN-SPEC.md": "fbfd94989f4c1cca9ce5eeda11a798d89f4c7a9603e465a584d0cd676b57e131",
-    "docs/ASSET-DEBT.md": "802c6d7ede07c7c5b44244a2734cf34c5ac1799ef29b8efd2443a8fcd571ef14",
-    "src/app/shop/[category]/page.tsx": "29607c35c84d36c803d7af6bae3bf8cf8d54d8c865f5f525f4ab51bc58997a44",
-    "src/app/products/[slug]/page.tsx": "835971de0fee990e91e1a4604ae9e7bfedd6a2e73d363f0983acda134ecc293c",
+    "docs/DESIGN-SPEC.md": "3688e06f2e7756403a468372ea050c97e2ce00cdccab7547724a2d15d56446fb",
+    "docs/ASSET-DEBT.md": "c7ec717b060b3ffaae5cb690e2b9810d4a7a10387daeed9cf1098b5d32edcf23",
+    "src/app/shop/[category]/page.tsx": "bb09e29a07315ab8eefe74dfb34fde249e10814d5a873f33ea00359b6c43ed77",
+    "src/app/products/[slug]/page.tsx": "4362f17cf088e51bca7f90428a928ec84a957310b3d05a17b42157a03140576d",
     "src/app/cart/page.tsx": "3497525229cd756b4535cf96dd326c72ebd2844ad7bcc9e75a9359770e8989e2",
     "src/app/products/page.tsx": "3e5205039ee2d805cb3f9b2fc166071a363af7f981209e9cd31d25fe0fd36a56",
-    "src/app/page.tsx": "fc54b33937013ae387703e9bd786aea7ddd990ed5b221b3c4ce2022d834f4801",
-    "src/app/shop/page.tsx": "5582295037602710bdf45771c4bfc166f89bc171d4beec79a972bffd76c65da1",
-    "src/app/the-bottle/page.tsx": "b59340332f8e1fb2f7fb8d7dde983fe010a3a53472b2fc04659e1c6bb06a2387",
-    "src/app/about/page.tsx": "1db7be32f418d51ae073c03a4e1aea5640d177cb98cae7799df4e3dc080d62c8",
-    "src/app/faq/page.tsx": "ba04d1dd355821041ea7006cb6e96bb44acfb7e026a7292c5ae421e0e4b9441d",
-    "src/app/contact/page.tsx": "a92b4901663c4049c1334f039a747193b97c71a86c0e9047fc184b9e267e5f3e",
-    "src/app/privacy/page.tsx": "887883a68a6e25df36def79df25bb8dd81a55e3d913397903b3b2c48e3caf121",
-    "src/app/terms/page.tsx": "5ae187326f2d69002662635980d5dba15f6e817aa5e4db8eacd2f1cc4b847407"
+    "src/app/page.tsx": "114a753be15683da20fec02abfe4afea639cbb8d8a8fd7295638d121787a0bd2",
+    "src/app/shop/page.tsx": "22828aad2743fb8aeda7d8020bbc00aa7c9e6a383ebe6e7823212187c83699d0",
+    "src/app/the-bottle/page.tsx": "810a07ed0a96abd079e1660fce7848f0ce44f044f9c6294db6860847aca78d66",
+    "src/app/about/page.tsx": "726cd12d306e6b5936e0b11cc1c0c54f00a74488aba4cfe24ef04520f69f2553",
+    "src/app/faq/page.tsx": "7efa038afa0faae481292d7979bb4f772aec817b55866b7f1d20e1da547ee2bb",
+    "src/app/contact/page.tsx": "a1a6c9891e4c0b501456e84f6b68b4c5effbc0637f4c03555922995624637c3c",
+    "src/app/privacy/page.tsx": "63b965ff288070e287488ac281f40dfaf635ded760070cd6c4e90364bcaf2704",
+    "src/app/terms/page.tsx": "4c81cf014907360c8f074d5deff3aef37a9e41c5ed8cdf74f8c87c38e5c808f2"
   }
 }

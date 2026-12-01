@@ -8,32 +8,32 @@ const PAGES: { label: string; path: string; description: string }[] = [
   {
     "label": "Home",
     "path": "/",
-    "description": "Sampéa perfume oil: 40 percent perfume oil in every scent, 30 ml in clear glass. Opening first to a private list in Canada and the US."
+    "description": "Sampéa perfume oil for Canada and the US. Every scent is 40% perfume oil in the same 30 ml clear glass bottle. Request access to the private list."
   },
   {
     "label": "The collection",
     "path": "/shop",
-    "description": "The Sampéa collection: every scent is 40% perfume oil, in the same clear 30 ml bottle. For Canada and the US. Price on release."
+    "description": "The Sampéa collection: named scents, each 40% perfume oil in the same 30 ml clear glass bottle. Price on release. Request access to hear first."
   },
   {
     "label": "The bottle",
     "path": "/the-bottle",
-    "description": "A 30 ml rectangular bottle in clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent is 40 percent perfume oil."
+    "description": "One bottle for every Sampéa scent: 30 ml of 40% perfume oil in rectangular clear glass on a heavy base, with SAMPÉA and a lotus in gold."
   },
   {
     "label": "About",
     "path": "/about",
-    "description": "Why Sampéa keeps it simple: a high concentration of perfume oil, one bottle for every scent, and a private list in Canada and the US first."
+    "description": "Sampéa keeps it simple: 40% perfume oil, one 30 ml bottle for every scent, and a private list that hears first. For Canada and the US."
   },
   {
     "label": "FAQ",
     "path": "/faq",
-    "description": "What 40 percent perfume oil means, where Sampéa will be available in Canada and the US, when it opens, and how to reach us by email."
+    "description": "What 40% perfume oil means, what is in the 30 ml bottle, where Sampéa is offered, how the private list works and how to write to the house."
   },
   {
     "label": "Contact",
     "path": "/contact",
-    "description": "Write to Sampéa at contact@houseofsampea.com with questions about the bottle, the perfume oil or the private list for Canada and the US."
+    "description": "Write to Sampéa at contact@houseofsampea.com about the perfume oil, the 30 ml bottle or the private list for Canada and the US."
   }
 ];
 

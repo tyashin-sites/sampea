@@ -32,9 +32,10 @@ export default async function Page({ params }: Props) {
   const { category } = await params;
   const c = await findCategory(category);
   if (!c) notFound();
+  const shopLabel = siteConfig.commerce?.shopLabel || 'Shop';
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Shop', path: '/shop' },
+    { name: shopLabel, path: '/shop' },
     { name: c.name, path: `/shop/${c.slug}` },
   ];
   return (

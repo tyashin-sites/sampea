@@ -37,7 +37,14 @@ export interface SiteConfig {
    * Set on sites built as an online store: the header shows the cart and the
    * footer adds live categories (and recent posts when the blog is on).
    */
-  commerce?: { enabled: boolean; blog: boolean };
+  commerce?: {
+    enabled: boolean;
+    blog: boolean;
+    /** The shop page's own name ("The collection"), for breadcrumbs. */
+    shopLabel?: string;
+    /** The line above the launch-list form; absent = the kit default. */
+    launchNote?: string;
+  };
 }
 
 export interface Cta {

@@ -55,10 +55,17 @@ export default async function Page({ params }: Props) {
     ? (categories.find((c) => c._id === String(product.categoryId)) ?? null)
     : null;
   const path = `/products/${product.slug}`;
+  // The shop crumb carries the shop page's own name, and a category with the
+  // same name is not repeated after it ("Home › Shop › The collection" on a
+  // shop renamed "The collection", issue 123).
+  const shopLabel = siteConfig.commerce?.shopLabel || 'Shop';
+  const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const crumbs = [
     { name: 'Home', path: '/' },
-    { name: 'Shop', path: '/shop' },
-    ...(category ? [{ name: category.name, path: `/shop/${category.slug}` }] : []),
+    { name: shopLabel, path: '/shop' },
+    ...(category && !sameName(category.name, shopLabel)
+      ? [{ name: category.name, path: `/shop/${category.slug}` }]
+      : []),
     { name: product.name, path },
   ];
   const seller = store && isPurchasable(store) && product.price > 0 ? store : null;

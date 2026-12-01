@@ -4,8 +4,8 @@ import type { ProseProps } from '@/components/kit';
 import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
-  title: "Privacy",
-  description: "How Sampéa handles the details you share when you join the private list or write to us, and how to ask for them to be changed or removed.",
+  title: "Privacy policy",
+  description: "How Sampéa handles the details you share when you join the private list or write to contact@houseofsampea.com, and how to ask about them.",
   path: "/privacy",
 });
 
@@ -17,37 +17,48 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Store"), websiteLd(), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <Prose {...({
-        "headline": "Privacy policy",
-        "intro": "This policy explains how Sampéa handles the personal details you share through this website.",
+        "headline": "How we handle your details",
+        "intro": "This policy explains what Sampéa collects through this site and what we do with it.",
         "blocks": [
+          {
+            "heading": "Who we are",
+            "paragraphs": [
+              "This site belongs to Sampéa, a perfume oil house offering its scents in Canada and the US. You can reach us at contact@houseofsampea.com."
+            ]
+          },
           {
             "heading": "What we collect",
             "paragraphs": [
-              "We collect the details you give us: your name and email address when you join the list, and whatever you include when you write to contact@houseofsampea.com. If you buy from us, the details needed to complete and deliver your order are collected at checkout."
+              "We collect only what you give us and what the site needs to work."
+            ],
+            "bullets": [
+              "Your name and email address, when you join the private list or request access",
+              "Anything you write to us by email",
+              "Basic technical information your browser sends when you load a page, used to run and secure the site"
             ]
           },
           {
             "heading": "How we use it",
             "paragraphs": [
-              "We use your details to write to you about Sampéa, to answer your messages and to handle any order you place. We don't sell your personal details."
+              "We use your name and email to write to you about Sampéa, including when the collection opens, and to answer messages you send. We do not sell your details."
             ]
           },
           {
-            "heading": "Cookies",
+            "heading": "Who else sees it",
             "paragraphs": [
-              "The site uses the cookies it needs to work, for example to keep your cart and checkout running."
+              "The companies that host this site and run the store and the list process your details on our behalf, only to provide those services."
             ]
           },
           {
             "heading": "Your choices",
             "paragraphs": [
-              "You can ask to see, correct or remove the details we hold about you, or leave the list at any time, by writing to contact@houseofsampea.com."
+              "You can leave the list at any time. You can also ask to see, correct or delete the details we hold about you. Write to contact@houseofsampea.com."
             ]
           },
           {
             "heading": "Changes",
             "paragraphs": [
-              "If this policy changes, the updated version will be published on this page."
+              "If this policy changes, we will update this page."
             ]
           }
         ],

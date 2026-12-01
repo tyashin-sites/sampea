@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   "name": "Sampéa",
   "shortName": "Sampéa",
   "tagline": "",
-  "description": "Perfume oil at 40 percent concentration, in one 30 ml clear glass bottle for every scent, opening first to a private list in Canada and the US.",
+  "description": "Perfume oil for Canada and the US. Every scent is 40% perfume oil in the same 30 ml bottle of clear rectangular glass, known by its name.",
   "domain": "www.houseofsampea.com",
   "locale": "en_US",
   "language": "en",
@@ -55,7 +55,9 @@ export const siteConfig: SiteConfig = {
   "socials": [],
   "commerce": {
     "enabled": true,
-    "blog": true
+    "blog": true,
+    "shopLabel": "The collection",
+    "launchNote": "Pre-launch. Nothing is sold. Request access leads to the collection page, where visitors join the launch list on each product page; contact@houseofsampea.com is the quiet alternative. The not-launched"
   }
 };
 

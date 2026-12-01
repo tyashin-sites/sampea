@@ -40,11 +40,15 @@ html, body { background-color: #1C1A1F; }
 `;
 
 const FOOTER = {
-  "blurb": "Forty percent perfume oil. Thirty millilitres in clear glass. Bottle images are 3D renders of the Sampéa bottle.",
+  "blurb": "Perfume oil for Canada and the US. Every scent 40%, every bottle 30 ml. Bottle images are 3D renders of the Sampéa bottle.",
   "columns": [
     {
       "heading": "Sampéa",
       "links": [
+        {
+          "label": "The collection",
+          "href": "/shop"
+        },
         {
           "label": "The bottle",
           "href": "/the-bottle"
@@ -52,10 +56,6 @@ const FOOTER = {
         {
           "label": "About",
           "href": "/about"
-        },
-        {
-          "label": "Request access",
-          "href": "/shop"
         },
         {
           "label": "Blog",
