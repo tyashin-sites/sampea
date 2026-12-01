@@ -29,7 +29,7 @@ export default function Page() {
         "headline": "For people who want a perfume few others wear.",
         "paragraphs": [
           "Sampéa makes perfume oil for Canada and the US. Each scent carries a name rather than a list of notes. You choose one for yourself, or for one person you don't share.",
-          "The house opens to a private list first. The people on it hear before anyone else."
+          "The house opens to a private list first. The people on it hear first."
         ],
         "imageSide": "right"
       } satisfies StoryProps)} />

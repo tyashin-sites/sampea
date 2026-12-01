@@ -57,7 +57,7 @@ export const siteConfig: SiteConfig = {
     "enabled": true,
     "blog": true,
     "shopLabel": "The collection",
-    "launchNote": "Pre-launch. Nothing is sold. Request access leads to the collection page, where visitors join the launch list on each product page; contact@houseofsampea.com is the quiet alternative. The not-launched"
+    "launchNote": "Not on sale yet. Leave your name and we'll write to you when it opens."
   }
 };
 

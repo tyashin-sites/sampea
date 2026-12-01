@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "savedAt": "2026-12-01T12:04:28.149Z",
+  "savedAt": "2026-12-01T12:13:23.805Z",
   "spec": {
     "brand": {
       "name": "Sampéa",
@@ -35,7 +35,7 @@
         "sections": [
           {
             "type": "hero",
-            "variant": "split",
+            "variant": "immersive",
             "eyebrow": "Sampéa · Not yet launched",
             "headline": "Forty percent perfume oil.",
             "sub": "Thirty millilitres in clear glass. Opening first to a private list in Canada and the US.",
@@ -255,7 +255,7 @@
             "headline": "For people who want a perfume few others wear.",
             "paragraphs": [
               "Sampéa makes perfume oil for Canada and the US. Each scent carries a name rather than a list of notes. You choose one for yourself, or for one person you don't share.",
-              "The house opens to a private list first. The people on it hear before anyone else."
+              "The house opens to a private list first. The people on it hear first."
             ],
             "imageSide": "right"
           },
@@ -575,7 +575,7 @@
       "label": "Request access",
       "href": "/shop"
     },
-    "launchNote": "Pre-launch. Nothing is sold. Request access leads to the collection page, where visitors join the launch list on each product page; contact@houseofsampea.com is the quiet alternative. The not-launched"
+    "launchNote": "Not on sale yet. Leave your name and we'll write to you when it opens."
   },
   "files": {
     "postcss.config.mjs": "f50058e0d309cdb3e7c25a1123337338641fb71e988572607d57f47209db1fd1",
@@ -632,7 +632,7 @@
     "src/lib/utils.ts": "9304a861c8673bee09e0f12de31773abbde503b02e59dfd74763ddec2e37cf05",
     "src/middleware.ts": "8cf5a1c11e1d127c8b4b5ad52f3e7d4f1e43eb2f641d5728346c860f8d09186a",
     "tailwind.config.ts": "602d44f352dc503e122bfee252d1bbd981572c32b433e386c7875138d465ae91",
-    "src/config/site.ts": "c6248bdc00200f7fb7b2b772cff8f9d75405655e44ea46363e18159343fa374d",
+    "src/config/site.ts": "af62b7cf4c98f549e1ae30e0bf5b269503184201ff5c3a35fc10f86a78f8ccc8",
     "src/app/globals.css": "3335390250790f961db4a2af3df758dccbfa8a774b4d15c4619656a07455b206",
     "src/lib/fonts.ts": "3e07955938f1ab25980a3243ee7ddd481a9de329e630276ba3f1d15476f4de84",
     "src/app/layout.tsx": "f1685742ccf11aeae47ecbf48d2459e120bbe07e1b1615f1d5faa77641c610af",
@@ -640,16 +640,16 @@
     "src/lib/site-routes.ts": "cc592e89d6332f6b7e2836cdb76bcf8669a5458b1a2f3b71fc2c6827be95936d",
     "src/app/llms.txt/route.ts": "382e07bc4334545a3a0ea3101ab70af2741626aeb4b8144c59daee21b9766f41",
     "src/app/icon.svg": "142df7d005134eed53c52749e01cb51db9b5cb9e646100fd9a4003f3eaee9c41",
-    "docs/DESIGN-SPEC.md": "3688e06f2e7756403a468372ea050c97e2ce00cdccab7547724a2d15d56446fb",
+    "docs/DESIGN-SPEC.md": "7e5c71ce06c3d346c60c0144661507fb6430902c5dea1412fe0f60ff62597b04",
     "docs/ASSET-DEBT.md": "c7ec717b060b3ffaae5cb690e2b9810d4a7a10387daeed9cf1098b5d32edcf23",
     "src/app/shop/[category]/page.tsx": "bb09e29a07315ab8eefe74dfb34fde249e10814d5a873f33ea00359b6c43ed77",
     "src/app/products/[slug]/page.tsx": "4362f17cf088e51bca7f90428a928ec84a957310b3d05a17b42157a03140576d",
     "src/app/cart/page.tsx": "3497525229cd756b4535cf96dd326c72ebd2844ad7bcc9e75a9359770e8989e2",
     "src/app/products/page.tsx": "3e5205039ee2d805cb3f9b2fc166071a363af7f981209e9cd31d25fe0fd36a56",
-    "src/app/page.tsx": "114a753be15683da20fec02abfe4afea639cbb8d8a8fd7295638d121787a0bd2",
+    "src/app/page.tsx": "b5c20e3f2a42eab939c92b786195377b8eca732c719a3ad9cf9d7e40a87e3425",
     "src/app/shop/page.tsx": "22828aad2743fb8aeda7d8020bbc00aa7c9e6a383ebe6e7823212187c83699d0",
     "src/app/the-bottle/page.tsx": "810a07ed0a96abd079e1660fce7848f0ce44f044f9c6294db6860847aca78d66",
-    "src/app/about/page.tsx": "726cd12d306e6b5936e0b11cc1c0c54f00a74488aba4cfe24ef04520f69f2553",
+    "src/app/about/page.tsx": "9a0699ae07e904470ccbd48e041d528e4ed39d6597916eadea2cab1fae4e98b2",
     "src/app/faq/page.tsx": "7efa038afa0faae481292d7979bb4f772aec817b55866b7f1d20e1da547ee2bb",
     "src/app/contact/page.tsx": "a1a6c9891e4c0b501456e84f6b68b4c5effbc0637f4c03555922995624637c3c",
     "src/app/privacy/page.tsx": "63b965ff288070e287488ac281f40dfaf635ded760070cd6c4e90364bcaf2704",

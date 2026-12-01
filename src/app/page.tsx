@@ -14,7 +14,7 @@ export default function Page() {
     <>
       <JsonLd nodes={[organizationLd("Store"), websiteLd()]} />
       <Hero {...({
-        "variant": "split",
+        "variant": "immersive",
         "eyebrow": "Sampéa · Not yet launched",
         "headline": "Forty percent perfume oil.",
         "sub": "Thirty millilitres in clear glass. Opening first to a private list in Canada and the US.",
