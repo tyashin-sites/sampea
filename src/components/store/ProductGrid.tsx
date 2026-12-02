@@ -33,7 +33,7 @@ export async function ProductGrid({
             <p className="lead mx-auto max-w-xl">The collection is being prepared.</p>
             <p className="mt-4">
               <Link href="/contact" className="btn btn-ghost">
-                Hear first when it opens
+                Write to us
               </Link>
             </p>
           </div>

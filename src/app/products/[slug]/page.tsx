@@ -15,11 +15,13 @@ import {
 import {
   getCategories,
   getProduct,
+  detailItems,
   getStoreInfo,
   isPurchasable,
   offerPrice,
   plainText,
   primaryImage,
+  productDetails,
   sortedImages,
   type StoreProduct,
 } from '@/lib/commerce';
@@ -74,6 +76,9 @@ export default async function Page({ params }: Props) {
     .split(/<\/p>|\n\s*\n/)
     .map(plainText)
     .filter(Boolean);
+  // What the owner wrote for this product in the fields the site's strategy
+  // planned (issue 124). Stored order is the order to read them in.
+  const details = productDetails(product);
   return (
     <>
       <JsonLd
@@ -130,6 +135,41 @@ export default async function Page({ params }: Props) {
           </div>
         </div>
       </section>
+      {details.length ? (
+        <section className="section" aria-label={`About ${product.name}`}>
+          <div className="container-x">
+            <div className="rule" />
+            <dl className="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-2">
+              {details.map((d) => (
+                <div key={d.key || d.label} className={d.kind === 'text' ? 'lg:col-span-2 max-w-3xl' : undefined}>
+                  <dt className="eyebrow">{d.label}</dt>
+                  <dd className="mt-4">
+                    {d.kind === 'list' ? (
+                      <ul className="grid gap-2 leading-relaxed">
+                        {detailItems(d.value).map((item, i) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                    ) : d.kind === 'line' ? (
+                      <p className="tt-2">{plainText(d.value)}</p>
+                    ) : (
+                      <div className="grid gap-4 leading-relaxed">
+                        {d.value
+                          .split(/<\/p>|\n\s*\n/)
+                          .map(plainText)
+                          .filter(Boolean)
+                          .map((t, i) => (
+                            <p key={i}>{t}</p>
+                          ))}
+                      </div>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      ) : null}
       <Reviews productId={product._id} />
       <RelatedProducts slug={product.slug} />
     </>

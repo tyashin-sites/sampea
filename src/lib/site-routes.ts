@@ -17,7 +17,7 @@ export interface SiteRoute {
 const STATIC_ROUTES: SiteRoute[] = [
   { path: "/", priority: 1.0, changeFrequency: 'weekly' },
   { path: "/shop", priority: 0.8, changeFrequency: 'monthly' },
-  { path: "/the-bottle", priority: 0.8, changeFrequency: 'monthly' },
+  { path: "/bottle", priority: 0.8, changeFrequency: 'monthly' },
   { path: "/about", priority: 0.8, changeFrequency: 'monthly' },
   { path: "/faq", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/contact", priority: 0.6, changeFrequency: 'monthly' },

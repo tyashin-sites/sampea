@@ -4,9 +4,14 @@ import type { CtaBandProps } from '@/components/kit';
 import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 import { CategoryNav, ProductGrid } from '@/components/store';
 
+// The catalogue is read from the live store on every visit. Prerendered, this
+// page froze the catalogue as it was at build time (empty: the build has no
+// store key), and a fresh preview showed "being prepared" (issue 123).
+export const dynamic = 'force-dynamic';
+
 export const metadata = pageMetadata({
   title: "The collection.",
-  description: "The Sampéa collection: named scents, each 40% perfume oil in the same 30 ml clear glass bottle. Price on release. Request access to hear first.",
+  description: "Every Sampéa scent by name and meaning, each 40% perfume oil in the same clear 30 ml bottle. Open a scent to request access.",
   path: "/shop",
 });
 
@@ -27,11 +32,15 @@ export default function Page() {
       <CategoryNav />
       <ProductGrid />
       <CtaBand {...({
-        "headline": "Price on release.",
-        "body": "Request access and we'll write to you when it opens.",
+        "headline": "Leave your name on a scent.",
+        "body": "Open the one that is yours and request access on its page. Or write to the house.",
         "primaryCta": {
-          "label": "Request access",
+          "label": "Write to us",
           "href": "mailto:contact@houseofsampea.com"
+        },
+        "secondaryCta": {
+          "label": "Read about the bottle",
+          "href": "/bottle"
         }
       } satisfies CtaBandProps)} />
     </>

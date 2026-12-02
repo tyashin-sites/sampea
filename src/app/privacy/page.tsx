@@ -5,7 +5,7 @@ import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
   title: "Privacy policy",
-  description: "How Sampéa handles the details you share when you join the private list or write to contact@houseofsampea.com, and how to ask about them.",
+  description: "How Sampéa handles the names and email addresses you give when you request access or write to us, and how to ask for them to be removed.",
   path: "/privacy",
 });
 
@@ -17,48 +17,44 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Store"), websiteLd(), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <Prose {...({
-        "headline": "How we handle your details",
-        "intro": "This policy explains what Sampéa collects through this site and what we do with it.",
+        "headline": "",
+        "intro": "This policy explains what Sampéa does with the details you give us through this website.",
         "blocks": [
-          {
-            "heading": "Who we are",
-            "paragraphs": [
-              "This site belongs to Sampéa, a perfume oil house offering its scents in Canada and the US. You can reach us at contact@houseofsampea.com."
-            ]
-          },
           {
             "heading": "What we collect",
             "paragraphs": [
-              "We collect only what you give us and what the site needs to work."
-            ],
-            "bullets": [
-              "Your name and email address, when you join the private list or request access",
-              "Anything you write to us by email",
-              "Basic technical information your browser sends when you load a page, used to run and secure the site"
+              "When you request access on a scent's page, we ask for your name and email address. When you write to us, we receive your email address and what you put in your message.",
+              "The site may also record basic technical information, such as the pages visited and the type of device, to keep it working and to understand how it is used."
             ]
           },
           {
             "heading": "How we use it",
             "paragraphs": [
-              "We use your name and email to write to you about Sampéa, including when the collection opens, and to answer messages you send. We do not sell your details."
+              "We use your name and email address to write to you about Sampéa opening and to answer the messages you send. We do not use them for anything else without asking you first."
             ]
           },
           {
-            "heading": "Who else sees it",
+            "heading": "Who sees it",
             "paragraphs": [
-              "The companies that host this site and run the store and the list process your details on our behalf, only to provide those services."
+              "We do not sell your details. They are handled by the service providers that host this site and send our email, and only so they can do that work."
             ]
           },
           {
-            "heading": "Your choices",
+            "heading": "How long we keep it",
             "paragraphs": [
-              "You can leave the list at any time. You can also ask to see, correct or delete the details we hold about you. Write to contact@houseofsampea.com."
+              "We keep your details while you are on the list or while we are answering you. You can ask to leave the list, or to see, correct or delete what we hold about you, at any time by writing to us from the contact page."
             ]
           },
           {
             "heading": "Changes",
             "paragraphs": [
-              "If this policy changes, we will update this page."
+              "If this policy changes, the new version will be posted on this page."
+            ]
+          },
+          {
+            "heading": "Questions",
+            "paragraphs": [
+              "Questions about this policy can be sent to Sampéa from the contact page."
             ]
           }
         ],

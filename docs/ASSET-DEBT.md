@@ -2,13 +2,10 @@
 
 | Item | Needed for |
 |---|---|
-| Hero render: the bottle in the right third of a dark frame, cropped below the cap (use the attached file as supplied) | Home hero |
-| Front render of the bottle, cropped below the cap, SAMPÉA and gold lotus visible | Home bottle section and The bottle page, first section |
-| Render of the heavy clear glass base, cropped below the cap | Home base band and The bottle page, base section |
-| Close detail render of the gold SAMPÉA mark and lotus, no part of the cap in frame | The bottle page, one bottle section |
-| Each scent's catalogue entry in the Tyashin store, named as 'SAMPÉA · NN · NAME', launch list enabled, no price, no notes | The collection (/shop) and product pages |
-| Sampéa logo file (wordmark and lotus) | Header and footer |
-| Legal entity name and governing law (to confirm) | Terms and Privacy pages |
-| Legal review of the generic privacy and terms text | Privacy and Terms pages before go-live |
-| Photo: Use the attached base render as supplied: the lower part of the bottle and its thick clear base, light passing through, cropped well below the cap. (square) | The bottle — story |
-| Photo: Use the attached detail render as supplied: the gold SAMPÉA mark and lotus on the glass, close, cropped below the cap so no part of the top shows. (portrait) | The bottle — story |
+| Each scent's catalogue entry in the store: its name as SAMPÉA · NN · NAME, its one meaning line, and the Meaning, The story and Wearing it text written in the product editor | The collection page and every scent's own page, which the store renders |
+| Hero render: the attached 3D render with the bottle in the right third, cropped below the cap, on a dark ground | The full-width photo at the top of the home page |
+| Bottle render cropped below the cap, showing the gold wordmark, lotus and heavy base | The bottle section on the home page |
+| Front render of the bottle cropped below the cap | The first section of The bottle page |
+| Logo file: the SAMPÉA wordmark and lotus, ideally in gold and in cream for dark grounds | The site header and footer |
+| Brand kit update: it still lists Inter and a bright blue; this site uses Fraunces with Manrope, and ink, plum, cream and gold from your direction | Keeping the brand kit and the site consistent |
+| A legal review of the privacy policy and terms, including which law governs them | The Privacy and Terms pages |

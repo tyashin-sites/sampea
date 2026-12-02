@@ -4,8 +4,8 @@ import type { ContactProps, CtaBandProps } from '@/components/kit';
 import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
-  title: "Contact: write to Sampéa",
-  description: "Write to Sampéa at contact@houseofsampea.com about the perfume oil, the 30 ml bottle or the private list for Canada and the US.",
+  title: "Contact",
+  description: "Write to Sampéa about a scent, the bottle or access to the private list in Canada and the US. Email is the quiet way to reach the house.",
   path: "/contact",
 });
 
@@ -17,13 +17,13 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Store"), websiteLd(), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <Contact {...({
-        "headline": "One address.",
-        "body": "Email is the direct way to reach Sampéa. Write about a scent, the bottle or the list.",
+        "headline": "By email",
+        "body": "Ask about a scent, the bottle or the list.",
         "headingLevel": "h1"
       } satisfies ContactProps)} />
       <CtaBand {...({
-        "headline": "Or leave your name.",
-        "body": "Join the list on the collection page and we'll write to you first.",
+        "headline": "Or leave your name on a scent.",
+        "body": "Open the collection and request access on the page of the scent you want.",
         "primaryCta": {
           "label": "Request access",
           "href": "/shop"

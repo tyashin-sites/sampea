@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: "#1C1A1F" },
+    { media: '(prefers-color-scheme: light)', color: "#F3ECE0" },
     { media: '(prefers-color-scheme: dark)', color: "#1C1A1F" },
   ],
 };
@@ -36,11 +36,13 @@ export const viewport: Viewport = {
 // First-frame ground: html/body take the page background before the CSS
 // bundle arrives, so there is no white flash on dark schemes.
 const FIRST_FRAME_CSS = `
-html, body { background-color: #1C1A1F; }
+html, body { background-color: #F3ECE0; }
+@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]), html:root:not([data-theme="light"]) body { background-color: color-mix(in oklab, #1C1A1F 88%, #000000); } }
+html:root[data-theme="dark"], html:root[data-theme="dark"] body { background-color: color-mix(in oklab, #1C1A1F 88%, #000000); }
 `;
 
 const FOOTER = {
-  "blurb": "Perfume oil for Canada and the US. Every scent 40%, every bottle 30 ml. Bottle images are 3D renders of the Sampéa bottle.",
+  "blurb": "Named scents, each 40% perfume oil, in one 30 ml bottle. Bottle images are 3D renders of the Sampéa bottle.",
   "columns": [
     {
       "heading": "Sampéa",
@@ -51,7 +53,7 @@ const FOOTER = {
         },
         {
           "label": "The bottle",
-          "href": "/the-bottle"
+          "href": "/bottle"
         },
         {
           "label": "About",
@@ -81,7 +83,7 @@ const FOOTER = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-style="luxury" data-theme="light" className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}>
+    <html lang="en" data-style="luxury" className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: FIRST_FRAME_CSS }} />
         {/* Brand kit first: the customer's Tyashin colours over this palette. */}

@@ -1,19 +1,19 @@
 # Design spec — Sampéa
 
-**Thesis:** A quiet room after dark: ink and plum grounds with cream between, one thread of gold for hairlines and labels, and large light Fraunces saying only what is true about one clear bottle.
+**Thesis:** A quiet room after dark: deep ink and soft plum grounds, cream pages between them, light Fraunces set large in mixed case, and one gold hairline that tells you where to look.
 
-**Voice:** Quiet and exact. Short sentences, plain words, no superlatives. Speaks to one person, unhurried, as if in a quiet room after dark. States what is true and stops.
+**Voice:** Few words, confident, a little provocative. Plain numbers, no sales words. Speaks to one person at a time, as if in a quiet room after dark.
 
 ## Tokens
 | Token | Value |
 |---|---|
-| Primary | #F3ECE0 (text on it: #1C1A1F) |
+| Primary | #4A2A3F (text on it: #F3ECE0) |
 | Accent | #B08D57 |
-| Background / foreground | #1C1A1F / #F3ECE0 |
-| Ink (dark ground) | #4A2A3F |
-| Colour schemes | one (dark-first palette: the same colours in light and dark mode) |
+| Background / foreground | #F3ECE0 / #1C1A1F |
+| Ink (dark ground) | #1C1A1F |
+| Colour schemes | light, plus a derived dark scheme |
 | Headings | Fraunces |
-| Body | DM Sans |
+| Body | Manrope |
 | Radius | sharp |
 | Motion | subtle |
 
@@ -22,54 +22,53 @@ ecommerce · Perfume
 
 ## Pages
 ### Home — `/`
-Sampéa perfume oil for Canada and the US. Every scent is 40% perfume oil in the same 30 ml clear glass bottle. Request access to the private list.
+Sampéa is a perfume house of named scents, each 40% perfume oil in one clear 30 ml bottle, opening first to a private list in Canada and the US.
 
-- **hero** (immersive): Forty percent perfume oil.
-- **story** (stacked): 40%
-- **story** (split): One bottle for every scent.
-- **story** (stacked): A heavy glass base.
-- **cta**: Before launch, the list hears first.
+- **hero** (immersive): A perfume few others wear.
+- **story** (stacked): 40% perfume oil, in every scent.
+- **story** (split): One bottle. You choose by name.
+- **story** (stacked): Made for you, or for one other.
+- **cta**: Ask to be let in.
 
 ### The collection — `/shop`
-The Sampéa collection: named scents, each 40% perfume oil in the same 30 ml clear glass bottle. Price on release. Request access to hear first.
+Every Sampéa scent by name and meaning, each 40% perfume oil in the same clear 30 ml bottle. Open a scent to request access.
 
-- **cta**: Price on release.
+- **cta**: Leave your name on a scent.
 
-### The bottle — `/the-bottle`
-One bottle for every Sampéa scent: 30 ml of 40% perfume oil in rectangular clear glass on a heavy base, with SAMPÉA and a lotus in gold.
+### The bottle — `/bottle`
+One clear rectangular glass bottle with a heavy base, a gold SAMPÉA wordmark and lotus, for every scent. You choose by name.
 
-- **story** (split): Clear rectangular glass, marked in gold.
-- **story** (split): Thick glass under the perfume.
-- **story** (split): Every scent, the same bottle.
-- **cta**: Request access.
+- **story** (split): A gold wordmark, a lotus, a heavy base.
+- **story** (stacked): The glass stays the same. The name changes.
+- **cta**: Choose the scent. The bottle is chosen.
 
 ### About — `/about`
-Sampéa keeps it simple: 40% perfume oil, one 30 ml bottle for every scent, and a private list that hears first. For Canada and the US.
+What Sampéa keeps simple: named scents at 40% perfume oil, one 30 ml bottle for all of them, and a private list in Canada and the US.
 
-- **story** (stacked): For people who want a perfume few others wear.
-- **features** (list): The house keeps it simple.
-- **cta**: Leave your name.
+- **story** (stacked): A high concentration. One bottle. A list.
+- **story** (stacked): A name and one line. Nothing more.
+- **cta**: Find the scent that is yours.
 
 ### FAQ — `/faq`
-What 40% perfume oil means, what is in the 30 ml bottle, where Sampéa is offered, how the private list works and how to write to the house.
+Plain answers about Sampéa: what 40% perfume oil means, the 30 ml bottle, telling scents apart, and how to request access in Canada and the US.
 
 - **faq**
-- **cta**: The list hears first.
+- **cta**: Ask about a scent, or ask to be let in.
 
 ### Contact — `/contact`
-Write to Sampéa at contact@houseofsampea.com about the perfume oil, the 30 ml bottle or the private list for Canada and the US.
+Write to Sampéa about a scent, the bottle or access to the private list in Canada and the US. Email is the quiet way to reach the house.
 
-- **contact**: One address.
-- **cta**: Or leave your name.
+- **contact**: By email
+- **cta**: Or leave your name on a scent.
 
 ### Privacy — `/privacy`
-How Sampéa handles the details you share when you join the private list or write to contact@houseofsampea.com, and how to ask about them.
+How Sampéa handles the names and email addresses you give when you request access or write to us, and how to ask for them to be removed.
 
-- **prose**: How we handle your details
+- **prose**
 
 ### Terms — `/terms`
-The terms for using the Sampéa website, joining the private list and writing to the house. Sampéa is offered in Canada and the US.
+The terms for using the Sampéa website: the content, the Sampéa name, wordmark and images, links, and the limits of what the site promises.
 
-- **prose**: Using this site
+- **prose**
 
 _Generated by Tyashin Website Studio. Edit through the Studio, not by hand._

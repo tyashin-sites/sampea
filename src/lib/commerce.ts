@@ -32,6 +32,18 @@ export interface StoreVariant {
   isActive?: boolean;
 }
 
+/**
+ * One piece of per-product content the owner wrote in the product editor
+ * (the fields come from the site's strategy). Shown in the order stored;
+ * an empty value is never shown.
+ */
+export interface StoreProductDetail {
+  key: string;
+  label: string;
+  kind?: 'line' | 'text' | 'list';
+  value: string;
+}
+
 export interface StoreProduct {
   _id: string;
   name: string;
@@ -48,6 +60,7 @@ export interface StoreProduct {
   trackInventory?: boolean;
   variants?: StoreVariant[];
   seo?: { metaTitle?: string; metaDescription?: string; ogImage?: string };
+  details?: StoreProductDetail[];
 }
 
 export interface StoreCategory {
@@ -219,6 +232,24 @@ export function offerPrice(minor: number, currency: string): string {
   } catch {
     return (minor / 100).toFixed(2);
   }
+}
+
+/** The product's own content fields that have something to show, in stored order. */
+export function productDetails(p: StoreProduct): StoreProductDetail[] {
+  return (p.details ?? []).filter(
+    (d) => d && typeof d.label === 'string' && d.label.trim() && plainText(d.value)
+  );
+}
+
+/** The entries of a list-kind detail: one per line, or split on commas or semicolons. */
+export function detailItems(value: string): string[] {
+  const text = plainText(value.replace(/<\/(li|p)>|<br\s*\/?>/gi, '\n'));
+  const lines = value
+    .replace(/<\/(li|p)>|<br\s*\/?>/gi, '\n')
+    .split(/\n+/)
+    .map(plainText)
+    .filter(Boolean);
+  return (lines.length > 1 ? lines : text.split(/\s*[;,]\s*/)).map((t) => t.trim()).filter(Boolean);
 }
 
 /** Plain text from the product description (it may carry simple HTML). */

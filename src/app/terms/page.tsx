@@ -5,7 +5,7 @@ import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
   title: "Terms of use",
-  description: "The terms for using the Sampéa website, joining the private list and writing to the house. Sampéa is offered in Canada and the US.",
+  description: "The terms for using the Sampéa website: the content, the Sampéa name, wordmark and images, links, and the limits of what the site promises.",
   path: "/terms",
 });
 
@@ -17,43 +17,44 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Store"), websiteLd(), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <Prose {...({
-        "headline": "Using this site",
-        "intro": "These terms apply to anyone who uses the Sampéa website.",
+        "headline": "",
+        "intro": "By using this website you agree to these terms. If you do not agree, please do not use the site.",
         "blocks": [
           {
-            "heading": "Agreement",
+            "heading": "The content",
             "paragraphs": [
-              "This site is run by Sampéa. By using it, you agree to these terms. If you do not agree, please do not use the site."
+              "We describe our scents and our bottle as accurately as we can. Bottle images are 3D renders of the Sampéa bottle.",
+              "Nothing on this site is an offer to sell. Any terms of sale will be shown to you before you buy."
             ]
           },
           {
-            "heading": "Product information",
+            "heading": "Our name and images",
             "paragraphs": [
-              "Nothing on this site is a final offer of sale. Details, availability and prices are set when a scent is released, and we may change any description on this site before then."
+              "The Sampéa name, the wordmark, the lotus, the text and the images on this site belong to Sampéa. You may not copy or use them without our written permission."
             ]
           },
           {
-            "heading": "Images",
+            "heading": "Using the site",
             "paragraphs": [
-              "Bottle images on this site are 3D renders of the Sampéa bottle."
-            ]
-          },
-          {
-            "heading": "Our name and content",
-            "paragraphs": [
-              "The Sampéa name, the lotus mark, and the text and images on this site belong to Sampéa. Please don't copy or reuse them without our written permission."
+              "Please use the site lawfully and do not try to interfere with how it works or with other people's use of it."
             ]
           },
           {
             "heading": "Limits",
             "paragraphs": [
-              "We work to keep the information here accurate, but the site is provided as it is. To the extent the law allows, Sampéa is not liable for losses arising from use of the site."
+              "The site is provided as it is. To the extent the law allows, Sampéa is not liable for any loss arising from its use."
+            ]
+          },
+          {
+            "heading": "Changes",
+            "paragraphs": [
+              "We may update these terms. The current version is always on this page."
             ]
           },
           {
             "heading": "Questions",
             "paragraphs": [
-              "Write to contact@houseofsampea.com."
+              "Questions about these terms can be sent to Sampéa from the contact page."
             ]
           }
         ],

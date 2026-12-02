@@ -1,11 +1,11 @@
 import { pageMetadata } from '@/lib/seo';
-import { Breadcrumbs, CtaBand, Features, JsonLd, Story } from '@/components/kit';
-import type { CtaBandProps, FeaturesProps, StoryProps } from '@/components/kit';
+import { Breadcrumbs, CtaBand, JsonLd, Story } from '@/components/kit';
+import type { CtaBandProps, StoryProps } from '@/components/kit';
 import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
-  title: "About: a perfume oil house for Canada and the US",
-  description: "Sampéa keeps it simple: 40% perfume oil, one 30 ml bottle for every scent, and a private list that hears first. For Canada and the US.",
+  title: "About the house",
+  description: "What Sampéa keeps simple: named scents at 40% perfume oil, one 30 ml bottle for all of them, and a private list in Canada and the US.",
   path: "/about",
 });
 
@@ -18,52 +18,59 @@ export default function Page() {
       <Breadcrumbs items={CRUMBS} />
       <section className="section pb-0">
         <div className="container-x max-w-3xl">
-          <p className="eyebrow reveal mb-4">About</p>
-          <h1 className="tt-display reveal">About Sampéa.</h1>
-          <p className="lead reveal mt-6">Sampéa makes perfume oil and keeps the rest simple.</p>
+          <p className="eyebrow reveal mb-4">The house</p>
+          <h1 className="tt-display reveal">A perfume house that keeps it simple.</h1>
+          <p className="lead reveal mt-6">Sampéa makes named perfume oils for people in Canada and the US who want a scent few others wear.</p>
         </div>
       </section>
       <Story {...({
         "variant": "stacked",
-        "eyebrow": "Who it is for",
-        "headline": "For people who want a perfume few others wear.",
+        "eyebrow": "What it keeps",
+        "headline": "A high concentration. One bottle. A list.",
         "paragraphs": [
-          "Sampéa makes perfume oil for Canada and the US. Each scent carries a name rather than a list of notes. You choose one for yourself, or for one person you don't share.",
-          "The house opens to a private list first. The people on it hear first."
+          "Every scent is 40% perfume oil. Every bottle is the same 30 ml of clear glass, so the scents are told apart by name.",
+          "The house opens to a private list in Canada and the US. The people on it hear first."
         ],
-        "imageSide": "right"
-      } satisfies StoryProps)} />
-      <Features {...({
-        "variant": "list",
-        "eyebrow": "How the house works",
-        "headline": "The house keeps it simple.",
-        "items": [
+        "imageSide": "right",
+        "facts": [
           {
-            "title": "A high concentration",
-            "body": "Every scent is 40% perfume oil. An eau de parfum is typically around 15 percent.",
-            "icon": "Droplets"
+            "label": "Concentration",
+            "value": "40% perfume oil"
           },
           {
-            "title": "One bottle for every scent",
-            "body": "30 ml of clear rectangular glass on a heavy base. You tell the scents apart by name.",
-            "icon": "Gem",
-            "href": "/the-bottle"
+            "label": "Size",
+            "value": "30 ml spray"
           },
           {
-            "title": "The list hears first",
-            "body": "Sampéa opens to a private list before a public one. Leave your name and we'll write to you first.",
-            "icon": "Mail",
-            "href": "/shop"
+            "label": "Where",
+            "value": "Canada and the US"
           }
+        ]
+      } satisfies StoryProps)} />
+      <Story {...({
+        "variant": "stacked",
+        "eyebrow": "Read by name",
+        "headline": "A name and one line. Nothing more.",
+        "paragraphs": [
+          "Each scent is known by its name and a single line of meaning. You read it the way you would read a letter, then decide whether it is yours, or one person's."
         ],
-        "columns": 3
-      } satisfies FeaturesProps)} />
+        "imageSide": "left",
+        "link": {
+          "label": "See the collection",
+          "href": "/shop"
+        }
+      } satisfies StoryProps)} />
       <CtaBand {...({
-        "headline": "Leave your name.",
-        "body": "Join the list on the collection page, or write to contact@houseofsampea.com.",
+        "eyebrow": "Request access",
+        "headline": "Find the scent that is yours.",
+        "body": "Open a scent and leave your name on its page. Or write to the house.",
         "primaryCta": {
           "label": "Request access",
           "href": "/shop"
+        },
+        "secondaryCta": {
+          "label": "Write to us",
+          "href": "mailto:contact@houseofsampea.com"
         }
       } satisfies CtaBandProps)} />
     </>

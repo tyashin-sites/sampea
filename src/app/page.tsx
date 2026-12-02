@@ -5,7 +5,7 @@ import { organizationLd, websiteLd } from '@/lib/schema';
 
 export const metadata = pageMetadata({
   title: "Sampéa | A perfume house",
-  description: "Sampéa perfume oil for Canada and the US. Every scent is 40% perfume oil in the same 30 ml clear glass bottle. Request access to the private list.",
+  description: "Sampéa is a perfume house of named scents, each 40% perfume oil in one clear 30 ml bottle, opening first to a private list in Canada and the US.",
   path: "/",
 });
 
@@ -15,79 +15,100 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Store"), websiteLd()]} />
       <Hero {...({
         "variant": "immersive",
-        "eyebrow": "Sampéa · Not yet launched",
-        "headline": "Forty percent perfume oil.",
-        "sub": "Thirty millilitres in clear glass. Opening first to a private list in Canada and the US.",
+        "eyebrow": "Opening first to a private list in Canada and the US",
+        "headline": "A perfume few others wear.",
+        "sub": "Named scents, each 40% perfume oil, in one 30 ml bottle. Chosen by name, worn on your own skin or given to one person.",
         "primaryCta": {
           "label": "Request access",
           "href": "/shop"
         },
         "secondaryCta": {
-          "label": "The bottle",
-          "href": "/the-bottle"
+          "label": "See the collection",
+          "href": "mailto:contact@houseofsampea.com"
         },
         "image": {
-          "alt": "The Sampéa bottle in warm low light, SAMPÉA and a lotus in gold on clear glass.",
-          "brief": "Use the attached hero render exactly as supplied: the Sampéa bottle in the right third of a dark ink frame, cropped below the cap, SAMPÉA and the gold lotus visible. Leave the left two thirds quiet for the headline.",
-          "aspect": "landscape",
+          "alt": "The clear Sampéa bottle in the right third of the frame on a dark ground",
+          "brief": "Use the attached 3D render exactly as supplied: the bottle sits in the right third of the frame, cropped below the cap so no cap shows, on a deep ink ground. Keep the left two thirds dark and quiet so the headline reads there.",
+          "aspect": "wide",
           "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/f91b96f78e13bd657e3ed3adeb5ddcd0f92bb73a0dccafe0748ce408ff1ceba6.jpg",
-          "focus": "top"
+          "focus": "right"
         },
         "facts": [
-          "30 ml",
-          "40% perfume oil"
+          "40% perfume oil",
+          "30 ml spray",
+          "One bottle for every scent"
         ]
       } satisfies HeroProps)} />
       <Story {...({
         "variant": "stacked",
-        "eyebrow": "The number",
-        "headline": "40%",
+        "eyebrow": "Concentration",
+        "headline": "40% perfume oil, in every scent.",
         "paragraphs": [
-          "An eau de parfum is typically around 15 percent perfume oil. A parfum, about 20 to 24 percent. Every Sampéa scent is 40 percent."
+          "Every Sampéa scent is 40% perfume oil. For comparison, an eau de parfum is typically around 15%, and a parfum about 20 to 24%.",
+          "The number is the same for each scent in the house. The only choice left is which one."
         ],
-        "imageSide": "right"
+        "imageSide": "right",
+        "facts": [
+          {
+            "label": "Sampéa",
+            "value": "40% perfume oil"
+          },
+          {
+            "label": "Eau de parfum, typically",
+            "value": "Around 15%"
+          },
+          {
+            "label": "Parfum, typically",
+            "value": "About 20 to 24%"
+          }
+        ]
       } satisfies StoryProps)} />
       <Story {...({
         "variant": "split",
         "eyebrow": "The bottle",
-        "headline": "One bottle for every scent.",
+        "headline": "One bottle. You choose by name.",
         "paragraphs": [
-          "Rectangular clear glass on a heavy base, with SAMPÉA and a lotus in gold. Every scent goes into the same bottle, so you know them by name."
+          "Every scent comes in the same clear rectangular glass bottle with a heavy base, marked with SAMPÉA and a lotus in gold.",
+          "Nothing on the outside tells one scent from another. Its name does."
         ],
         "image": {
-          "alt": "SAMPÉA and a gold lotus on the clear rectangular bottle.",
-          "brief": "Use the attached front render as supplied: the bottle straight on, cropped below the cap, SAMPÉA and the gold lotus centred, on a plum or ink ground.",
+          "alt": "The Sampéa bottle in clear glass with the gold SAMPÉA wordmark and lotus",
+          "brief": "Use the attached 3D render of the Sampéa bottle exactly as supplied, cropped below the cap so no cap shows: the gold SAMPÉA wordmark and lotus on clear glass, the heavy base visible, warm low light on a soft plum ground.",
           "aspect": "portrait",
           "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/80503cb26fc4d2623ac2f59301a6739bdf30410f648320b695b364f01e984d23.jpg",
           "focus": "top"
         },
         "imageSide": "right",
         "link": {
-          "label": "See the collection",
-          "href": "/shop"
+          "label": "About the bottle",
+          "href": "/bottle"
         }
       } satisfies StoryProps)} />
       <Story {...({
         "variant": "stacked",
-        "headline": "A heavy glass base.",
+        "eyebrow": "For one",
+        "headline": "Made for you, or for one other.",
         "paragraphs": [
-          "Thick, clear glass under the perfume. It catches the light from every side."
+          "Wear it yourself, or give it to one person you don't share.",
+          "One size for every scent: a 30 ml spray."
         ],
-        "image": {
-          "alt": "The heavy clear glass base of the Sampéa bottle.",
-          "brief": "Use the attached render of the lower half of the bottle as supplied: the heavy clear base holding the light, cropped well below the cap, wide and dark around it.",
-          "aspect": "wide",
-          "src": "https://website-api.tyashin.com/api/v1/public/media/media/6af1ee7a2976dd881e839d60/ac757a69226d252af1b068820249bf6771a48001fa4bfd8e9841707f237edf7e.jpg",
-          "focus": "top"
-        },
-        "imageSide": "left"
+        "imageSide": "left",
+        "link": {
+          "label": "Read the collection",
+          "href": "/shop"
+        }
       } satisfies StoryProps)} />
       <CtaBand {...({
-        "headline": "Before launch, the list hears first.",
-        "body": "Names, prices and the release date stay private until launch. Leave your name and we'll write to you first.",
+        "eyebrow": "Request access",
+        "headline": "Ask to be let in.",
+        "body": "Open any scent in the collection and leave your name on its page. Or write to the house.",
         "primaryCta": {
           "label": "Request access",
           "href": "/shop"
+        },
+        "secondaryCta": {
+          "label": "Write to us",
+          "href": "mailto:contact@houseofsampea.com"
         }
       } satisfies CtaBandProps)} />
     </>
