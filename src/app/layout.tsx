@@ -58,10 +58,6 @@ const FOOTER = {
         {
           "label": "About",
           "href": "/about"
-        },
-        {
-          "label": "Blog",
-          "href": "/blog"
         }
       ]
     },

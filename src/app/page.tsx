@@ -2,6 +2,7 @@ import { pageMetadata } from '@/lib/seo';
 import { CtaBand, Hero, JsonLd, Story } from '@/components/kit';
 import type { CtaBandProps, HeroProps, StoryProps } from '@/components/kit';
 import { organizationLd, websiteLd } from '@/lib/schema';
+import { ScentList } from '@/components/store';
 
 export const metadata = pageMetadata({
   title: "Sampéa | A perfume house",
@@ -39,6 +40,7 @@ export default function Page() {
           "One bottle for every scent"
         ]
       } satisfies HeroProps)} />
+      <ScentList />
       <Story {...({
         "variant": "stacked",
         "eyebrow": "Concentration",

@@ -9,3 +9,6 @@
 | Logo file: the SAMPÉA wordmark and lotus, ideally in gold and in cream for dark grounds | The site header and footer |
 | Brand kit update: it still lists Inter and a bright blue; this site uses Fraunces with Manrope, and ink, plum, cream and gold from your direction | Keeping the brand kit and the site consistent |
 | A legal review of the privacy policy and terms, including which law governs them | The Privacy and Terms pages |
+
+## Home: the scents section
+- The home page lists each product by its catalogue name and shows its short description as the meaning line. To read as "SAMPÉA · NN · NAME" with one meaning line, each product in the store needs that full name as its name and its meaning line as its short description. A product with no short description shows its name only. If the catalogue is empty, the section is hidden.

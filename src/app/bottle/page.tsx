@@ -28,7 +28,7 @@ export default function Page() {
         "eyebrow": "Clear glass",
         "headline": "A gold wordmark, a lotus, a heavy base.",
         "paragraphs": [
-          "The bottle carries SAMPÉA and a lotus in gold. The glass is clear and rectangular, set on a heavy base, and closed with a gold cap.",
+          "The bottle carries SAMPÉA and a lotus in gold. The glass is clear and rectangular, set on a heavy base.",
           "It holds 30 ml, as a spray. Every scent in the house wears it."
         ],
         "image": {

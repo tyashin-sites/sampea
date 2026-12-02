@@ -10,3 +10,4 @@ export { RelatedProducts } from './RelatedProducts';
 export { CartView } from './CartView';
 export { CartLink } from './CartLink';
 export { StoreFooterLinks } from './StoreFooterLinks';
+export { ScentList } from './ScentList';
