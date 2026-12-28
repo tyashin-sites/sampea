@@ -52,8 +52,10 @@ export interface World {
   /**
    * The first screen of the scent's page: the colour the picture melts into on
    * the left, the text colour on it, and how far the picture is pushed right.
+   * `deepMenu`: the ground comes in stronger behind the menu, for a picture
+   * that is too bright there (or, under dark words, too dark).
    */
-  hero: { ground: string; on: On; shift: string };
+  hero: { ground: string; on: On; shift: string; deepMenu?: boolean };
   /** The close picture beside the write-up (portrait). */
   detail: Picture;
   /** A silent film for the first screen, if there is one. */
@@ -90,7 +92,7 @@ export const WORLDS: Record<string, World> = {
       focus: '70% 50%',
       focusPhone: '66% 50%',
     },
-    hero: { ground: '#0C1C13', on: 'cream', shift: '12%' },
+    hero: { ground: '#0C1C13', on: 'cream', shift: '12%', deepMenu: true },
     detail: {
       src: `${AI}/1798457021381-bd9de446.webp`,
       alt: 'A woman in bronze satin rests her hand on the edge of a green door and looks after someone who has passed.',
@@ -252,7 +254,7 @@ export const WORLDS: Record<string, World> = {
       focus: '70% 50%',
       focusPhone: '80% 50%',
     },
-    hero: { ground: '#C98A4B', on: 'ink', shift: '18%' },
+    hero: { ground: '#C98A4B', on: 'ink', shift: '18%', deepMenu: true },
     detail: {
       src: `${AI}/1798457094610-d8d0b52a.webp`,
       alt: 'A woman in rust cotton rests against a man in sand-coloured linen in low sun.',
@@ -351,7 +353,7 @@ export const WORLDS: Record<string, World> = {
       focus: '65% 50%',
       focusPhone: '58% 50%',
     },
-    hero: { ground: '#363119', on: 'cream', shift: '14%' },
+    hero: { ground: '#363119', on: 'cream', shift: '14%', deepMenu: true },
     detail: {
       src: `${AI}/1798434357612-7937bc90.webp`,
       alt: 'A hand pulls back a wooden chair as another touches his arm, striped by sunlight.',

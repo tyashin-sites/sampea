@@ -50,13 +50,14 @@ export function ScentHero({ scent, action }: { scent: Scent; action: string }) {
     );
   }
 
-  const light = world.hero.on === 'ink' && s.light;
-  const shared = { ...world.hero, align: 'top', phone: 'full', header } as const;
+  const { deepMenu, ...hero } = world.hero;
+  const light = cn(hero.on === 'ink' && s.light, deepMenu && s.deep);
+  const shared = { ...hero, align: 'top', phone: 'full', header } as const;
   if (world.film)
     return (
       <FilmHero
         {...shared}
-        className={cn(light)}
+        className={light}
         film={world.film}
         alt={world.picture.alt}
         focus={world.picture.focus}

@@ -1,5 +1,5 @@
 import { siteConfig, FULL_ADDRESS } from '@/config/site';
-import { SITE_URL } from '@/lib/seo';
+import { SITE, SITE_URL } from '@/lib/seo';
 
 /** Sitewide entity nodes (addendum §3b). Only facts from siteConfig — nothing invented. */
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -11,7 +11,7 @@ export function organizationLd(kind: 'Organization' | 'LocalBusiness' | 'Store' 
     '@id': ORG_ID,
     name: siteConfig.name,
     url: SITE_URL,
-    image: `${SITE_URL}/og/default.png`,
+    image: SITE.defaultOgImage,
     description: siteConfig.description,
   };
   if (siteConfig.tagline) node.slogan = siteConfig.tagline;

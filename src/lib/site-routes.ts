@@ -3,6 +3,8 @@
  * Website Studio from the finished route tree; /sitemap-pages.xml renders it.
  * Blog posts are platform-owned and live in the platform's content sitemap.
  */
+import { ESSAYS } from '@/content/journal';
+
 export type ChangeFrequency = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
 
 export interface SiteRoute {
@@ -26,6 +28,13 @@ const STATIC_ROUTES: SiteRoute[] = [
   { path: "/the-bottle", priority: 0.8, changeFrequency: 'monthly' },
 ];
 
+/** One per essay, so a new essay is listed by itself. */
+const ESSAY_ROUTES: SiteRoute[] = ESSAYS.map(({ slug }) => ({
+  path: `/journal/${slug}`,
+  priority: 0.5,
+  changeFrequency: 'monthly',
+}));
+
 export function getSiteRoutes(): SiteRoute[] {
-  return STATIC_ROUTES;
+  return [...STATIC_ROUTES, ...ESSAY_ROUTES];
 }

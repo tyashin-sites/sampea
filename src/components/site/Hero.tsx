@@ -51,10 +51,12 @@ function Frame({
   const picture = phone === 'fade' ? '71.25%' : phone === 'full' ? '100%' : phone;
   // Percentages of the whole section, so that nothing of the picture shows
   // under the point where it has melted away.
+  // A page can bring the ground in stronger behind its menu by setting --menu.
+  const menu = (pct: number) => `var(--menu, ${c(pct)} 0%, ${c(0)} 18%)`;
   const phoneScrim = below
     ? `linear-gradient(180deg, ${c(55)} 0, ${c(0)} calc(${phone} * .26), ${c(0)} calc(${phone} * .62), ${ground} ${phone})`
     : phone === 'full'
-      ? `linear-gradient(180deg, ${c(55)} 0%, ${c(0)} 18%, ${c(0)} 48%, ${c(88)} 86%)`
+      ? `linear-gradient(180deg, ${menu(55)}, ${c(0)} 48%, ${c(88)} 86%)`
       : `linear-gradient(180deg, ${c(55)} 0%, ${c(0)} 14%, ${c(0)} 42%, ${ground} 71%)`;
   const vars = {
     ...g.style,
@@ -65,7 +67,7 @@ function Frame({
     '--picture': picture,
     '--scrim':
       scrim ??
-      `linear-gradient(90deg, ${ground} 0%, ${ground} ${shift}, ${c(58)} calc(${shift} + 15%), ${c(0)} calc(${shift} + 40%)), linear-gradient(180deg, ${c(50)} 0%, ${c(0)} 18%)`,
+      `linear-gradient(90deg, ${ground} 0%, ${ground} ${shift}, ${c(58)} calc(${shift} + 15%), ${c(0)} calc(${shift} + 40%)), linear-gradient(180deg, ${menu(50)})`,
     '--scrim-phone': phoneScrim,
     ...(lamp ? { '--lamp': lamp } : {}),
   } as CSSProperties;

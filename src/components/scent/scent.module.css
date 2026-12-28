@@ -36,6 +36,17 @@
   ) !important;
 }
 
+/* A picture too bright, or under dark words too dark, right behind the menu:
+   the ground is nearly whole at the very top and gone before the faces. After
+   .light, whose --menu it replaces. */
+.deep {
+  --menu:
+    color-mix(in srgb, var(--ground) 94%, transparent) 0%,
+    color-mix(in srgb, var(--ground) 86%, transparent) 6%,
+    color-mix(in srgb, var(--ground) 45%, transparent) 13%,
+    color-mix(in srgb, var(--ground) 0%, transparent) 22%;
+}
+
 /* The compact bar on phones. It lives inside <main>, so the menu, the consent
    banner and the curtain all pass over it. */
 .bar {

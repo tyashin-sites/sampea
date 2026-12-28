@@ -13,7 +13,7 @@ import { pageMetadata } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata = pageMetadata({
-  title: 'The collection. | Sampéa',
+  title: 'The collection | Sampéa',
   description:
     'Each Sampéa scent carries a name, not a list of notes: an invitation, a private sea, an oath. Every one is 40% perfume oil, in the same clear bottle.',
   path: '/shop',
