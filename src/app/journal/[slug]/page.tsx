@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
 import { TextLink } from '@/components/ui/TextLink';
 import { ESSAYS, getEssay, type Essay } from '@/content/journal';
-import { optimizedSrc } from '@/lib/img';
 import { ORG_ID, breadcrumbLd } from '@/lib/schema';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 
@@ -29,7 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: essay.intro,
     path: `/journal/${essay.slug}`,
     type: 'article',
-    image: essay.picture && optimizedSrc(essay.picture.src, 1200),
   });
 }
 
