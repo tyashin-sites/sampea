@@ -1,0 +1,200 @@
+/*
+ * Director kit base styles. Imported by the kit components themselves, so a
+ * site never has to remember it. No colours here: everything visual comes
+ * from props or the site's --brand-* variables.
+ */
+
+/* Everything sits in the components layer (the same layer order Tailwind v4
+   declares), so a site's utility classes ("absolute", "h-full", ...) always
+   win over these defaults. Unlayered CSS would beat every Tailwind utility. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Lenis (smooth scroll) — the library's recommended rules. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent],
+  .lenis [data-lenis-prevent-wheel],
+  .lenis [data-lenis-prevent-touch] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  /* SplitText: each word rises inside its own mask. */
+  .dk-split-mask {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .dk-split-word {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* ScrollScene: a tall track with a sticky stage. Under reduced motion it
+     collapses to one screen in CSS (no layout change after hydration). */
+  .dk-scene-track {
+    position: relative;
+  }
+  .dk-scene-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dk-scene-track {
+      height: auto !important;
+    }
+    .dk-scene-stage {
+      position: relative;
+      min-height: 100svh;
+      height: auto;
+    }
+  }
+
+  /* Marquee: pure CSS, two copies of the content, -50% loop. */
+  .dk-marquee {
+    display: flex;
+    overflow: clip;
+    user-select: none;
+    --dk-marquee-gap: 3rem;
+    gap: var(--dk-marquee-gap);
+  }
+  .dk-marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    min-width: 100%;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--dk-marquee-gap);
+    animation: dk-marquee var(--dk-marquee-duration, 30s) linear infinite;
+    animation-direction: var(--dk-marquee-direction, normal);
+  }
+  .dk-marquee:hover .dk-marquee-track,
+  .dk-marquee:focus-within .dk-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes dk-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(calc(-100% - var(--dk-marquee-gap)), 0, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dk-marquee-track {
+      animation: none;
+    }
+    .dk-marquee {
+      flex-wrap: wrap;
+    }
+    .dk-marquee-track[inert] {
+      display: none;
+    }
+  }
+
+  /* FilmBackdrop: poster first, film fades in over it once frames move. */
+  .dk-film {
+    position: relative;
+    overflow: clip;
+  }
+  .dk-film-poster,
+  .dk-film-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .dk-film-poster > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dk-film-video {
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    pointer-events: none;
+  }
+  .dk-film-video[data-moving] {
+    opacity: 1;
+  }
+  .dk-film-control {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: #fff;
+    background: rgb(0 0 0 / 0.35);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Scene: the poster sits under the canvas and fades once WebGL drew. */
+  .dk-scene {
+    position: relative;
+    isolation: isolate;
+  }
+  .dk-scene-poster {
+    position: absolute;
+    inset: 0;
+    transition: opacity 700ms ease;
+  }
+  .dk-scene-poster > * {
+    width: 100%;
+    height: 100%;
+  }
+  .dk-scene[data-ready='true']:not([data-keep-poster='true']) .dk-scene-poster {
+    opacity: 0;
+  }
+  .dk-scene-canvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 700ms ease;
+  }
+  .dk-scene[data-ready='true'] .dk-scene-canvas {
+    opacity: 1;
+  }
+
+  /* Cursor follower: never replaces the native cursor. */
+  .dk-cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    border-radius: 9999px;
+    mix-blend-mode: difference;
+  }
+
+  /* Grain overlay. */
+  .dk-grain {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-repeat: repeat;
+  }
+  .dk-grain[data-fixed='true'] {
+    position: fixed;
+    z-index: 70;
+  }
+}

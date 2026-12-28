@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   "name": "Sampéa",
   "shortName": "Sampéa",
   "tagline": "",
-  "description": "Perfume oil for Canada and the US. Every scent is 40% perfume oil in the same 30 ml bottle of clear rectangular glass, known by its name.",
+  "description": "Sampéa is a perfume house launching in Canada and the US. Every scent is 40% perfume oil, in one 30 ml bottle, and each is told by what happens when you walk past.",
   "domain": "www.houseofsampea.com",
   "locale": "en_US",
   "language": "en",
@@ -29,18 +29,11 @@ export const siteConfig: SiteConfig = {
     "summary": null
   },
   "nav": [
-    {
-      "label": "The collection",
-      "href": "/shop"
-    },
-    {
-      "label": "The bottle",
-      "href": "/the-bottle"
-    },
-    {
-      "label": "About",
-      "href": "/about"
-    }
+    { "label": "The collection", "href": "/shop" },
+    { "label": "Find yours", "href": "/find-yours" },
+    { "label": "About", "href": "/about" },
+    { "label": "Journal", "href": "/journal" },
+    { "label": "The bottle", "href": "/the-bottle" }
   ],
   "legalNav": [
     {
@@ -57,7 +50,8 @@ export const siteConfig: SiteConfig = {
     "enabled": true,
     "blog": true,
     "shopLabel": "The collection",
-    "launchNote": "Not on sale yet. Leave your name and we'll write to you when it opens."
+    "launchNote": "Not on sale yet. Leave your name and we’ll write to you when it opens.",
+    "prelaunch": true
   }
 };
 
@@ -75,4 +69,4 @@ export const TYASHIN_API_ORIGIN = "https://website-api.tyashin.com";
 export const TYASHIN_PROJECT_ID = "6af1ee7a2976dd881e839d60";
 
 /** The one primary action, used by the header, footer and mobile menu. */
-export const PRIMARY_CTA: Cta | null = { label: "Request access", href: "/shop" };
+export const PRIMARY_CTA: Cta | null = { label: 'Request access', href: '/request-access' };

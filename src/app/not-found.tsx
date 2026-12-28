@@ -1,30 +1,28 @@
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { siteConfig } from '@/config/site';
+import type { Metadata } from 'next';
+import { SiteHeader } from '@/components/site/SiteHeader';
+import { Button } from '@/components/ui/Button';
+import { Section } from '@/components/ui/Section';
+import { TextLink } from '@/components/ui/TextLink';
+
+export const metadata: Metadata = {
+  title: 'Page not found | Sampéa',
+  robots: { index: false },
+};
 
 export default function NotFound() {
   return (
-    <section className="section">
-      <div className="container-x max-w-3xl">
-        <p className="eyebrow">404</p>
-        <h1 className="tt-display">That page is not here.</h1>
-        <p className="lead mt-6">
-          The address may be out of date, or the page has moved. Here is where most people are
-          heading.
+    <Section ground="cream" bleed>
+      <SiteHeader solidButton />
+      <div className="flex min-h-[520px] flex-col items-start gap-6 px-margin pt-16 pb-[88px] md:min-h-[640px] md:gap-10 md:pt-28 md:pb-[136px]">
+        <h1 className="t-h1 max-w-[8em]">You’ve just missed it.</h1>
+        <p className="t-body-lg max-w-[460px]">
+          Whatever was at this address has already left the room. The collection is still here.
         </p>
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-          {[{ label: 'Home', href: '/' }, ...siteConfig.nav].map((n) => (
-            <li key={n.href}>
-              <Link
-                href={n.href}
-                className="card font-heading flex items-center justify-between p-5 font-medium"
-              >
-                {n.label} <ArrowRight className="text-accent h-4 w-4" aria-hidden />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Button href="/shop">The collection</Button>
+          <TextLink href="/find-yours">Find yours</TextLink>
+        </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,0 +1,215 @@
+/* Things arrive in 0.5s and leave in 1.8s. */
+.root {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ground);
+  color: var(--on);
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+.stage {
+  position: relative;
+}
+
+/* ---------- Pictures ---------- */
+/* Phone: the picture stays at the top while the names pass under it. */
+.pictures {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: min(440px, 52svh);
+  overflow: clip;
+  background-color: var(--ground);
+  transition: background-color 0.5s var(--ease);
+}
+.collection .pictures {
+  height: min(420px, 52svh);
+}
+.picture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  opacity: 0;
+  /* Hidden, not just clear, once it has gone: the platform hangs its tag on
+     every picture that can be seen. */
+  visibility: hidden;
+  transition:
+    opacity 1.8s var(--ease),
+    visibility 0s linear 1.8s;
+}
+.picture[data-on] {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.5s var(--ease),
+    visibility 0s;
+}
+
+/* ---------- Words ---------- */
+.words {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 40px var(--margin) 72px;
+}
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.name {
+  display: block;
+  padding: 4px 0;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  opacity: 0.62;
+  transition: opacity 0.5s;
+  /* Tabbing to a name never leaves it under the picture. */
+  scroll-margin: calc(min(440px, 52svh) + 16px) 0 32px;
+  -webkit-tap-highlight-color: transparent;
+}
+.name[data-on] {
+  opacity: 1;
+}
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+/* Every line holds its place, so changing one moves nothing. */
+.turns {
+  display: grid;
+  min-height: 56px;
+}
+.turn {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.turn[data-on] {
+  visibility: visible;
+}
+
+@media (width >= 768px) {
+  .pictures,
+  .collection .pictures {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: auto;
+  }
+  /* The scent's colour, over its own picture and under the platform's tag. */
+  .picture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--own) 0%,
+      color-mix(in srgb, var(--own) 95%, transparent) 26%,
+      color-mix(in srgb, var(--own) 60%, transparent) 44%,
+      color-mix(in srgb, var(--own) 0%, transparent) 66%
+    );
+  }
+  .words {
+    gap: 40px;
+    pointer-events: none;
+  }
+  .words > * {
+    pointer-events: auto;
+  }
+  .name {
+    line-height: 1.08;
+    scroll-margin: 96px 0;
+  }
+
+  .home .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 900px;
+  }
+  .home .words {
+    padding-block: 96px;
+  }
+  .home .names {
+    gap: 6px;
+  }
+  .home .name {
+    font-size: clamp(40px, 5.3vw, 76px);
+  }
+  .home .foot {
+    gap: 40px;
+  }
+  .home .turns {
+    min-height: 30px;
+  }
+
+  .collection .stage {
+    min-height: 1240px;
+  }
+  .collection .words {
+    padding-block: 56px 72px;
+  }
+  .collection .name {
+    font-size: clamp(38px, 4.6vw, 66px);
+    line-height: 1.06;
+  }
+  .collection .foot {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 16px 40px;
+  }
+  .collection .turns {
+    max-width: 360px;
+    min-height: 52px;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .pictures,
+  .picture,
+  .picture[data-on],
+  .name {
+    transition: none;
+  }
+}
+
+/* ---------- Without JavaScript: every name with its picture and its line ---------- */
+.plain {
+  display: none;
+}
+.plain img {
+  width: min(100%, 560px);
+  aspect-ratio: 3 / 2;
+  height: auto;
+  margin: 8px 0 32px;
+  object-fit: cover;
+}
+@media (scripting: none) {
+  .plain {
+    display: block;
+  }
+  .name {
+    opacity: 1;
+  }
+  @media (width < 768px) {
+    .root .pictures {
+      position: relative;
+    }
+  }
+  .foot .turns {
+    display: none;
+  }
+}

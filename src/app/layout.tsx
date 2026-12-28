@@ -1,103 +1,50 @@
 import type { Metadata, Viewport } from 'next';
-import { bodyFont, headingFont, monoFont } from '@/lib/fonts';
 import { siteConfig } from '@/config/site';
-import { SITE, siteUrl } from '@/lib/seo';
-import { Header } from '@/components/kit/Header';
-import { Footer } from '@/components/kit/Footer';
 import { BrandKitStyle } from '@/components/kit/BrandKitStyle';
-import { Reveal } from '@/components/kit/Reveal';
+import { JsonLd } from '@/components/kit/JsonLd';
+import { MotionProvider } from '@/components/motion/MotionProvider';
+import { MobileMenu } from '@/components/site/MobileMenu';
+import { SiteFooter } from '@/components/site/SiteFooter';
+import { SlimBar } from '@/components/site/SlimBar';
+import { WorldCurtain } from '@/components/site/WorldCurtain';
+import { Grain } from '@/components/ui/Grain';
+import { organizationLd, websiteLd } from '@/lib/schema';
+import { SITE, siteUrl } from '@/lib/seo';
+import { figtree, fraunces, outfit } from './fonts';
 import './globals.css';
 
+// No title template: the owner fixed the titles, so every page writes its own in full.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl('/')),
-  title: {
-    default: `${SITE.name} — ${siteConfig.tagline}`,
-    template: `%s | ${SITE.name}`,
-  },
+  title: 'Sampéa | A perfume house',
   description: siteConfig.description,
-  openGraph: {
-    type: 'website',
-    siteName: SITE.name,
-    locale: SITE.locale,
-    url: siteUrl('/'),
-    title: SITE.name,
-    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630 }],
-  },
-  twitter: { card: 'summary_large_image' },
+  openGraph: { siteName: SITE.name, locale: SITE.locale, images: [SITE.defaultOgImage] },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: "#1C1A1F" },
-    { media: '(prefers-color-scheme: dark)', color: "#1C1A1F" },
-  ],
-};
-
-// First-frame ground: html/body take the page background before the CSS
-// bundle arrives, so there is no white flash on dark schemes.
-const FIRST_FRAME_CSS = `
-html, body { background-color: #1C1A1F; }
-`;
-
-const FOOTER = {
-  "blurb": "Perfume oil for Canada and the US. Every scent 40%, every bottle 30 ml. Bottle images are 3D renders of the Sampéa bottle.",
-  "columns": [
-    {
-      "heading": "Sampéa",
-      "links": [
-        {
-          "label": "The collection",
-          "href": "/shop"
-        },
-        {
-          "label": "The bottle",
-          "href": "/the-bottle"
-        },
-        {
-          "label": "About",
-          "href": "/about"
-        },
-        {
-          "label": "Blog",
-          "href": "/blog"
-        }
-      ]
-    },
-    {
-      "heading": "Help",
-      "links": [
-        {
-          "label": "FAQ",
-          "href": "/faq"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact"
-        }
-      ]
-    }
-  ]
-};
+export const viewport: Viewport = { themeColor: '#1c1a1f' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-style="luxury" data-theme="light" className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}>
+    <html
+      lang={siteConfig.language}
+      className={`${fraunces.variable} ${figtree.variable} ${outfit.variable}`}
+    >
       <head>
-        <style dangerouslySetInnerHTML={{ __html: FIRST_FRAME_CSS }} />
-        {/* Brand kit first: the customer's Tyashin colours over this palette. */}
         <BrandKitStyle />
       </head>
-      <body className="font-body bg-background text-foreground antialiased">
-        <a href="#main-content" className="skip-link">
+      <body>
+        <a href="#content" className="skip-link">
           Skip to content
         </a>
-        <div className="scroll-progress" aria-hidden />
-        <Header />
-        <main id="main-content" tabIndex={-1} className="min-h-screen overflow-x-clip">
-          {children}
-        </main>
-        <Footer blurb={FOOTER.blurb} columns={FOOTER.columns} />
-        <Reveal />
+        <MotionProvider smoothScroll={false}>
+          <main id="main">{children}</main>
+          <SiteFooter />
+          <SlimBar />
+          <MobileMenu />
+        </MotionProvider>
+        <WorldCurtain />
+        <Grain fixed opacity={0.05} />
+        <JsonLd nodes={[organizationLd(), websiteLd()]} />
       </body>
     </html>
   );

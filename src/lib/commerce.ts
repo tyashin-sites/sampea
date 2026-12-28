@@ -32,6 +32,18 @@ export interface StoreVariant {
   isActive?: boolean;
 }
 
+/**
+ * One piece of per-product content the owner wrote in the product editor
+ * (the fields come from the site's strategy). Shown in the order stored;
+ * an empty value is never shown.
+ */
+export interface StoreProductDetail {
+  key: string;
+  label: string;
+  kind?: 'line' | 'text' | 'list';
+  value: string;
+}
+
 export interface StoreProduct {
   _id: string;
   name: string;
@@ -48,6 +60,13 @@ export interface StoreProduct {
   trackInventory?: boolean;
   variants?: StoreVariant[];
   seo?: { metaTitle?: string; metaDescription?: string; ogImage?: string };
+  details?: StoreProductDetail[];
+  /**
+   * The owner's pick of one of the site's six collection tones (1 to 6), set
+   * in the product editor. Absent = the tone of the product's place in the
+   * collection, which says nothing about the product.
+   */
+  tone?: number | null;
 }
 
 export interface StoreCategory {
@@ -79,6 +98,7 @@ export interface BlogPostSummary {
 /** Seconds a catalogue read is reused (Next fetch cache; detail routes render per request). */
 export const STORE_REVALIDATE = 60;
 const TIMEOUT_MS = 10_000;
+const RETRY_PAUSE_MS = 250;
 
 function apiOrigin(): string {
   return (process.env.TYASHIN_API_URL || TYASHIN_API_ORIGIN).replace(/\/+$/, '');
@@ -96,7 +116,26 @@ export function storeClientConfig(): { origin: string; apiKey: string } {
 
 type Fetched<T> = { ok: true; data: T } | { ok: false; status: number };
 
+/**
+ * One read of the store API. A failure that is likely to pass (no answer, a
+ * timeout, 429, 5xx) is tried once more after a short pause: the first
+ * request after a deploy starts the site cold, and a product page that gave
+ * up on one slow answer showed the error page to the first visitor
+ * (issue 123). 404 and other client errors are answers, never retried.
+ */
 async function apiGet<T>(path: string): Promise<Fetched<T>> {
+  const first = await apiGetOnce<T>(path);
+  if (first.ok || !isTransient(first.status) || !storeApiKey()) return first;
+  await new Promise((r) => setTimeout(r, RETRY_PAUSE_MS));
+  return apiGetOnce<T>(path);
+}
+
+/** Worth one more try: no response at all, rate limited, or the API's own fault. */
+export function isTransient(status: number): boolean {
+  return status === 0 || status === 408 || status === 429 || status >= 500;
+}
+
+async function apiGetOnce<T>(path: string): Promise<Fetched<T>> {
   const key = storeApiKey();
   if (!key) return { ok: false, status: 0 };
   try {
@@ -140,11 +179,54 @@ export async function getCategories(): Promise<StoreCategory[]> {
   return (await fetchCategories()) ?? [];
 }
 
-export async function getProducts(opts: { category?: string; limit?: number } = {}) {
+export async function getProducts(
+  opts: { category?: string; limit?: number; order?: 'newest' | 'owner' | 'owner-then-newest' } = {}
+) {
   const qs = new URLSearchParams({ limit: String(opts.limit ?? 48) });
   if (opts.category) qs.set('category', opts.category);
+  // 'position' is the owner's own order: the products they arranged in the
+  // admin come first, in that order, and the rest follow by the date added
+  // ('asc' = first added first, 'desc' = newest first). The API's own
+  // default is newest first with no regard to the owner's order.
+  if (opts.order === 'owner') {
+    qs.set('sortBy', 'position');
+    qs.set('sortOrder', 'asc');
+  } else if (opts.order === 'owner-then-newest') {
+    qs.set('sortBy', 'position');
+    qs.set('sortOrder', 'desc');
+  }
   const r = await apiGet<StoreProduct[]>(`/public/ecommerce/products?${qs}`);
   return r.ok && Array.isArray(r.data) ? r.data : [];
+}
+
+/** A catalogue this small is a collection: shown whole, in the owner's order. */
+export const COLLECTION_MAX = 12;
+
+/**
+ * The products to list, in the order a visitor should see them (issue 123).
+ * The owner's arranged order always leads. A collection of up to
+ * COLLECTION_MAX products is returned whole; what the owner has not arranged
+ * follows in the order it was added (a range numbered 01 to 10 reads 01 to
+ * 10, not newest first). A larger catalogue puts the newest first after the
+ * arranged products and is cut to `limit`; `more` then says there are
+ * products not shown.
+ */
+export async function getCollection(
+  opts: { category?: string; limit?: number } = {}
+): Promise<{ products: StoreProduct[]; whole: boolean; more: boolean }> {
+  const limit = opts.limit ?? 48;
+  const owner = await getProducts({
+    category: opts.category,
+    limit: COLLECTION_MAX + 1,
+    order: 'owner',
+  });
+  if (owner.length <= COLLECTION_MAX) return { products: owner, whole: true, more: false };
+  const large = await getProducts({
+    category: opts.category,
+    limit: limit + 1,
+    order: 'owner-then-newest',
+  });
+  return { products: large.slice(0, limit), whole: false, more: large.length > limit };
 }
 
 export type ProductLookup =
@@ -219,6 +301,24 @@ export function offerPrice(minor: number, currency: string): string {
   } catch {
     return (minor / 100).toFixed(2);
   }
+}
+
+/** The product's own content fields that have something to show, in stored order. */
+export function productDetails(p: StoreProduct): StoreProductDetail[] {
+  return (p.details ?? []).filter(
+    (d) => d && typeof d.label === 'string' && d.label.trim() && plainText(d.value)
+  );
+}
+
+/** The entries of a list-kind detail: one per line, or split on commas or semicolons. */
+export function detailItems(value: string): string[] {
+  const text = plainText(value.replace(/<\/(li|p)>|<br\s*\/?>/gi, '\n'));
+  const lines = value
+    .replace(/<\/(li|p)>|<br\s*\/?>/gi, '\n')
+    .split(/\n+/)
+    .map(plainText)
+    .filter(Boolean);
+  return (lines.length > 1 ? lines : text.split(/\s*[;,]\s*/)).map((t) => t.trim()).filter(Boolean);
 }
 
 /** Plain text from the product description (it may carry simple HTML). */

@@ -1,0 +1,149 @@
+/* The first screen. Phone first; the 1440 board from 768px up. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  min-height: clamp(600px, 94.8svh, var(--h-phone));
+}
+.media {
+  position: absolute;
+  inset: 0;
+}
+.media :is(img, video) {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: var(--picture);
+  object-fit: cover;
+  object-position: var(--focus-phone, var(--focus));
+  transform-origin: 70% 50%;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-phone);
+  pointer-events: none;
+}
+.lamp {
+  display: none;
+}
+.header {
+  position: relative;
+  z-index: 5;
+}
+.content {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 40px var(--margin) 56px;
+}
+/* The words start under the picture instead of over it. */
+.below .content {
+  margin-top: calc(var(--picture) - 72px);
+  padding-top: 24px;
+  align-items: stretch;
+}
+
+@media (width >= 768px) {
+  .hero {
+    min-height: max(620px, min(100svh, max(var(--h), var(--h-wide))));
+  }
+  .media :is(img, video) {
+    left: var(--shift);
+    height: 100%;
+    object-position: var(--focus);
+  }
+  .scrim {
+    background: var(--scrim);
+  }
+  .lamp {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    background: radial-gradient(
+      circle at var(--lamp),
+      rgb(255 196 120 / 0.16),
+      rgb(255 196 120 / 0) 26%
+    );
+    pointer-events: none;
+  }
+  .content,
+  .below .content {
+    margin-top: auto;
+    padding: 40px var(--margin) 72px;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .top .content {
+    margin: 0 0 auto;
+    padding-top: 88px;
+  }
+}
+
+/* The pause button: the kit's, drawn as on the board. The kit names its two
+   states in aria-label, and everything that moves reads them from there. */
+.media :global(.dk-film-control) {
+  left: auto;
+  right: var(--margin);
+  bottom: 60px;
+  z-index: 6;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(243 236 224 / 0.6);
+  border-radius: 0;
+  background: rgb(28 14 20 / 0.35);
+  color: #f3ece0;
+}
+.media :global(.dk-film-control) svg {
+  display: none;
+}
+.media :global(.dk-film-control)::before {
+  content: '';
+  width: 10px;
+  height: 14px;
+  border: solid currentColor;
+  border-width: 0 1.5px;
+}
+.media :global(.dk-film-control)[aria-label^='Play']::before {
+  width: 12px;
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+@media (width >= 768px) {
+  .media :global(.dk-film-control) {
+    bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Nothing moves until the film does, so nothing ever moves without a way to
+     stop it. Poster and film drift together. */
+  .hero:has(:global(.dk-film-control)) .media :is(img, video) {
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .hero:has(:global(.dk-film-control)) .lamp {
+    animation: lamp 5s ease-in-out infinite alternate;
+  }
+  .hero:has(:global(.dk-film-control)[aria-label^='Play']) :is(.media img, .media video, .lamp) {
+    animation-play-state: paused;
+  }
+}
+@keyframes drift {
+  to {
+    transform: scale(1.05);
+  }
+}
+@keyframes lamp {
+  to {
+    opacity: 1;
+  }
+}

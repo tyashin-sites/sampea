@@ -1,0 +1,79 @@
+/* The first screen's slow drift, as drawn. Films drift by themselves. */
+@media (prefers-reduced-motion: no-preference) {
+  .drift img {
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift {
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Dark words on a light world: the menu stands on leaves, wood or hair, so the
+   ground comes further down behind it than on the dark worlds. !important: the
+   hero writes its own two scrims inline. */
+.light {
+  --c0: color-mix(in srgb, var(--ground) 0%, transparent);
+  --menu:
+    color-mix(in srgb, var(--ground) 84%, transparent) 0%,
+    color-mix(in srgb, var(--ground) 70%, transparent) 8%, var(--c0) 22%;
+  --scrim:
+    linear-gradient(
+      90deg,
+      var(--ground) 0%,
+      var(--ground) var(--shift),
+      color-mix(in srgb, var(--ground) 58%, transparent) calc(var(--shift) + 15%),
+      var(--c0) calc(var(--shift) + 40%)
+    ),
+    linear-gradient(180deg, var(--menu)) !important;
+  --scrim-phone: linear-gradient(
+    180deg,
+    var(--menu),
+    var(--c0) 46%,
+    color-mix(in srgb, var(--ground) 78%, transparent) 66%,
+    color-mix(in srgb, var(--ground) 92%, transparent) 86%
+  ) !important;
+}
+
+/* The compact bar on phones. It lives inside <main>, so the menu, the consent
+   banner and the curtain all pass over it. */
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--margin) calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--on-line);
+  transform: translateY(101%);
+  visibility: hidden;
+  transition:
+    transform 0.9s var(--ease),
+    visibility 0s linear 0.9s;
+}
+.bar[data-shown] {
+  transform: translateY(calc(-1 * var(--clear, 0px)));
+  visibility: visible;
+  transition:
+    transform 0.5s var(--ease),
+    visibility 0s;
+}
+@media (width >= 768px) {
+  .bar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .bar[data-shown] {
+    transition: none;
+  }
+}
+@media print {
+  .bar {
+    display: none;
+  }
+}

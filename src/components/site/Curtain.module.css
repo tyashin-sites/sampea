@@ -1,0 +1,16 @@
+/* A popover, so that it also covers the open menu (the browser's top layer). */
+.curtain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+.curtain:not(:popover-open) {
+  display: none;
+}

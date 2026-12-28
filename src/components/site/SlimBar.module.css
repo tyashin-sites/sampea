@@ -1,0 +1,40 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  height: 56px;
+  transform: translateY(-101%);
+  visibility: hidden;
+  transition:
+    transform 0.9s var(--ease),
+    visibility 0s linear 0.9s;
+}
+.bar[data-shown] {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.5s var(--ease),
+    visibility 0s;
+}
+.bar :global(.brand-wordmark) {
+  font-size: 20px;
+  line-height: 40px;
+}
+.bar :global(.brand-logo) {
+  height: 28px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .bar[data-shown] {
+    transition: none;
+  }
+}
+@media print {
+  .bar {
+    display: none;
+  }
+}

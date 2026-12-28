@@ -1,0 +1,169 @@
+/* Registered, so the ground and every picture's melt change colour together. */
+@property --finder-ground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c98a4b;
+}
+
+/* Phone first; the 1440 board from 768px up. */
+.stage {
+  --finder-ground: var(--ground);
+  /* What the words need under the picture, so a question always fits. */
+  --words: 384px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  min-height: 100svh;
+  background-color: var(--finder-ground);
+  transition:
+    --finder-ground 0.8s ease,
+    color 0.5s var(--ease);
+}
+.stage[data-found] {
+  --words: 424px;
+}
+.header {
+  position: relative;
+  z-index: 5;
+  background-color: var(--finder-ground);
+}
+
+/* ---------- Pictures: here in 0.6s, gone in 1.6s ---------- */
+.pictures {
+  position: relative;
+  flex: none;
+  height: clamp(208px, calc(100svh - 72px - var(--words)), 46svh);
+  transition: height 0.6s var(--ease);
+}
+.picture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  opacity: 0;
+  /* Hidden, not just clear, once it has gone: the platform hangs its tag on
+     every picture that can be seen. */
+  visibility: hidden;
+  transition:
+    opacity 1.6s var(--ease),
+    visibility 0s linear 1.6s;
+}
+.picture[data-on] {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.6s var(--ease),
+    visibility 0s;
+}
+
+/* ---------- Words ---------- */
+.words {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: auto;
+  padding: 24px var(--margin) 40px;
+}
+.question {
+  font-size: 30px;
+  line-height: 1.25;
+}
+.answers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.answer {
+  padding: 6px 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 10.77vw, 42px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-align: left;
+  opacity: 0.7;
+  transition: opacity 0.4s;
+  -webkit-tap-highlight-color: transparent;
+}
+.answer[data-on] {
+  opacity: 1;
+}
+.name {
+  max-width: 5em;
+  font-size: clamp(48px, 14.87vw, 58px);
+  line-height: 0.98;
+}
+.second {
+  padding-block: 10px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+@media (width >= 768px) {
+  .stage {
+    min-height: max(680px, 100svh);
+  }
+  .pictures {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  /* The ground, over the picture and under the platform's tag. */
+  .picture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--finder-ground) 0%,
+      var(--finder-ground) 30%,
+      color-mix(in srgb, var(--finder-ground) 80%, transparent) 44%,
+      color-mix(in srgb, var(--finder-ground) 0%, transparent) 68%
+    );
+  }
+  .words {
+    gap: 48px;
+    padding: 64px var(--margin) 88px;
+  }
+  .question {
+    font-size: 32px;
+  }
+  .answers {
+    gap: 10px;
+  }
+  .answer {
+    font-size: clamp(44px, 5.6vw, 80px);
+  }
+  .name {
+    font-size: clamp(58px, 9vw, 130px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .pictures,
+  .picture,
+  .picture[data-on],
+  .answer {
+    transition: none;
+  }
+}
+
+/* Without JavaScript the page shows its plain list instead (see page.tsx). */
+@media (scripting: none) {
+  .stage {
+    min-height: 0;
+  }
+  .pictures,
+  .words {
+    display: none;
+  }
+}

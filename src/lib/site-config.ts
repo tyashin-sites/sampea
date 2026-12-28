@@ -34,6 +34,11 @@ export interface SiteConfig {
   legalNav: NavItem[];
   socials: { label: string; href: string }[];
   /**
+   * Short service facts the owner confirmed (the site's service strip). An
+   * online store repeats them on every product page. Absent = none.
+   */
+  service?: { label: string; href?: string }[];
+  /**
    * Set on sites built as an online store: the header shows the cart and the
    * footer adds live categories (and recent posts when the blog is on).
    */
@@ -42,8 +47,20 @@ export interface SiteConfig {
     blog: boolean;
     /** The shop page's own name ("The collection"), for breadcrumbs. */
     shopLabel?: string;
+    /**
+     * Built before the store could sell: the site's action is the launch
+     * list. Once the store can take a payment the action reads as the shop
+     * (lib/action.ts), with no rebuild.
+     */
+    prelaunch?: boolean;
     /** The line above the launch-list form; absent = the kit default. */
     launchNote?: string;
+    /**
+     * Stills of the owner's own 3D model, one per brand tone (files of this
+     * site), set only when the owner said the model is the shape of every
+     * product. A product with no second photo shows one in the collection.
+     */
+    rangeStills?: string[];
   };
 }
 

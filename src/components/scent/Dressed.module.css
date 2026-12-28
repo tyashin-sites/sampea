@@ -1,0 +1,52 @@
+/*
+ * The kit's cart pieces in house dress: square, on the ground they stand on.
+ * Unlayered, so it wins over the utility classes the kit writes itself.
+ */
+.dressed {
+  --brand-surface: transparent;
+  --brand-bg: var(--ground);
+}
+.dressed :is([class*='rounded']) {
+  border-radius: 0;
+}
+.dressed :global(.btn-primary) {
+  background: var(--on);
+  color: var(--on-invert);
+}
+.dressed :global(.btn-primary):disabled {
+  cursor: default;
+}
+.dressed select {
+  height: 52px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--on);
+  color: var(--on);
+  font-size: 17px;
+}
+.dressed :global(.lead) {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 38px;
+  letter-spacing: -0.02em;
+}
+/* The empty cart: said on the left, like everything else here. */
+.dressed :global(.text-center.p-10) {
+  padding: 0;
+  text-align: left;
+}
+.dressed li img {
+  object-fit: contain;
+}
+.dressed li button {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dressed aside {
+  padding: 24px 0 0;
+  border-top: 1px solid var(--on);
+}
